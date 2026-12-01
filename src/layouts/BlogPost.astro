@@ -6,13 +6,14 @@ import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import { categoryHref, categoryLabel } from '../categories';
+import LevelBadge from '../components/LevelBadge.astro';
 
 type Props = Omit<CollectionEntry<'blog'>['data'], 'tags' | 'draft'> & {
 	tags?: string[];
 	draft?: boolean;
 };
 
-const { title, description, pubDate, updatedDate, heroImage, category, tags = [] } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, category, level, tags = [] } = Astro.props;
 ---
 
 <html lang="ko">
@@ -34,7 +35,7 @@ const { title, description, pubDate, updatedDate, heroImage, category, tags = []
 				box-shadow: var(--box-shadow);
 			}
 			.prose {
-				width: 720px;
+				width: var(--content-width);
 				max-width: calc(100% - 2em);
 				margin: auto;
 				padding: 1em;
@@ -47,7 +48,7 @@ const { title, description, pubDate, updatedDate, heroImage, category, tags = []
 				line-height: 1;
 			}
 			.title h1 {
-				margin: 0 0 0.5em 0;
+				margin: 0.3em 0 0.5em 0;
 			}
 			.date {
 				margin-bottom: 0.5em;
@@ -97,6 +98,7 @@ const { title, description, pubDate, updatedDate, heroImage, category, tags = []
 								</div>
 							)}
 						</div>
+						{level && <LevelBadge level={level} />}
 						<h1>{title}</h1>
 						{tags.length > 0 && (
 							<ul class="tags">

@@ -5,6 +5,7 @@
  */
 
 :root {
+	--content-width: 860px; /* 본문 폭 — 여기만 바꾸면 전체 반영 */
 	--accent: #2337ff;
 	--accent-dark: #000d8a;
 	--black: 15, 18, 25;
@@ -30,7 +31,7 @@ body {
 	line-height: 1.7;
 }
 main {
-	width: 720px;
+	width: var(--content-width);
 	max-width: calc(100% - 2em);
 	margin: auto;
 	padding: 3em 1em;
@@ -43,22 +44,33 @@ h5,
 h6 {
 	margin: 0 0 0.5rem 0;
 	color: rgb(var(--black));
-	line-height: 1.2;
+	line-height: 1.35;
+	letter-spacing: -0.02em;
 }
+/* 본문 20px 기준 */
 h1 {
-	font-size: 3.052em;
+	font-size: 2em; /* 40px */
 }
 h2 {
-	font-size: 2.441em;
+	font-size: 1.5em; /* 30px */
 }
 h3 {
-	font-size: 1.953em;
+	font-size: 1.2em; /* 24px */
 }
 h4 {
-	font-size: 1.563em;
+	font-size: 1.1em;
 }
 h5 {
-	font-size: 1.25em;
+	font-size: 1em;
+}
+/* 글 본문 소제목: 위쪽 여백으로 단락 구분 */
+.prose h2 {
+	margin: 2.4em 0 0.8em;
+	padding-bottom: 0.4em;
+	border-bottom: 1px solid rgb(var(--gray-light));
+}
+.prose h3 {
+	margin: 1.8em 0 0.6em;
 }
 strong,
 b {
@@ -74,7 +86,7 @@ p {
 	margin-bottom: 1em;
 }
 .prose p {
-	margin-bottom: 2em;
+	margin-bottom: 1.2em;
 }
 textarea {
 	width: 100%;
@@ -85,6 +97,35 @@ input {
 }
 table {
 	width: 100%;
+	margin: 1.5em 0;
+	border-collapse: collapse;
+	font-size: 0.85em;
+	line-height: 1.6;
+}
+th,
+td {
+	padding: 0.7em 0.9em;
+	border: 1px solid rgb(var(--gray-light));
+	text-align: left;
+	vertical-align: top;
+}
+thead th {
+	background: rgba(var(--gray-light), 60%);
+	color: rgb(var(--black));
+	font-weight: 700;
+}
+/* 첫 열은 항목명 */
+tbody td:first-child {
+	font-weight: 600;
+	color: rgb(var(--black));
+	white-space: nowrap;
+}
+@media (max-width: 720px) {
+	/* 모바일: 표가 넘치면 가로 스크롤 */
+	table {
+		display: block;
+		overflow-x: auto;
+	}
 }
 img {
 	max-width: 100%;
@@ -92,11 +133,16 @@ img {
 	border-radius: 8px;
 }
 code {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'D2Coding', monospace;
+	font-size: 0.9em;
 	padding: 2px 5px;
 	background-color: rgb(var(--gray-light));
 	border-radius: 2px;
 }
 pre {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'D2Coding', monospace;
+	font-size: 0.8em;
+	line-height: 1.6;
 	padding: 1.5em;
 	border-radius: 8px;
 }

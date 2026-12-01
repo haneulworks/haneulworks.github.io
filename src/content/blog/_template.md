@@ -11,6 +11,8 @@ pubDate: '2026-12-01'
 #                  tools/editor | tools/git | tools/terminal
 #                  reference/shortcuts | reference/bookmarks | weekly
 category: 'dev/html-css'
+# 난이도: basic(기본) | beginner(초급) | intermediate(중급) | advanced(고급)
+level: 'beginner'
 tags: ['CSS']
 draft: true
 ---

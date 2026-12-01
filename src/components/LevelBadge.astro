@@ -1,0 +1,40 @@
+---
+import { LEVELS, type Level } from '../levels';
+
+interface Props {
+	level: Level;
+}
+
+const { level } = Astro.props;
+const { label, desc } = LEVELS[level];
+---
+
+<span class:list={['level', `level-${level}`]} title={desc}>{label}</span>
+
+<style>
+	.level {
+		display: inline-block;
+		padding: 0.1em 0.6em;
+		border-radius: 4px;
+		font-size: 0.7em;
+		font-weight: 600;
+		line-height: 1.6;
+		white-space: nowrap;
+	}
+	.level-basic {
+		background: #eef1f6;
+		color: #4b5565;
+	}
+	.level-beginner {
+		background: #e3f5ea;
+		color: #18794e;
+	}
+	.level-intermediate {
+		background: #e6edff;
+		color: #2337ff;
+	}
+	.level-advanced {
+		background: #fdecec;
+		color: #c4320a;
+	}
+</style>

@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { categoryHref, categoryLabel } from '../categories';
 import FormattedDate from './FormattedDate.astro';
+import LevelBadge from './LevelBadge.astro';
 
 interface Props {
 	posts: CollectionEntry<'blog'>[];
@@ -25,7 +26,10 @@ const { posts, showCategory = true } = Astro.props;
 					)}
 					<FormattedDate date={post.data.pubDate} />
 				</div>
-				<a class="title" href={`/blog/${post.id}/`}>{post.data.title}</a>
+				<a class="title" href={`/blog/${post.id}/`}>
+					{post.data.level && <LevelBadge level={post.data.level} />}
+					{post.data.title}
+				</a>
 				<p class="desc">{post.data.description}</p>
 			</li>
 		))}
@@ -59,6 +63,10 @@ const { posts, showCategory = true } = Astro.props;
 		font-weight: 700;
 		color: rgb(var(--black));
 		text-decoration: none;
+	}
+	.title :global(.level) {
+		margin-right: 0.4em;
+		vertical-align: 0.2em;
 	}
 	.title:hover {
 		color: var(--accent);
