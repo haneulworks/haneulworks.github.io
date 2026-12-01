@@ -1,0 +1,22 @@
+---
+# 새 글 작성 시 이 파일을 복사해서 파일명을 바꾸세요 (예: css-grid-basics.md)
+# 파일명이 곧 주소가 됩니다 → /blog/css-grid-basics/
+# 밑줄(_)로 시작하는 파일은 빌드에서 제외됩니다.
+title: '글 제목'
+description: '목록·검색 결과에 보일 한 줄 요약'
+pubDate: '2026-12-01'
+# updatedDate: '2026-12-10'
+# heroImage: './images/파일명.png'
+tags: ['CSS']
+draft: true
+---
+
+## 문제 상황
+
+## 해결 방법
+
+```css
+/* 코드 */
+```
+
+## 정리
