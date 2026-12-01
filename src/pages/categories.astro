@@ -1,0 +1,90 @@
+---
+import Icon from '../components/Icon.astro';
+import { CATEGORIES, categoryHref } from '../categories';
+import Shell from '../layouts/Shell.astro';
+import { getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+const count = (key: string) =>
+	posts.filter((p) => p.data.category === key || p.data.category?.startsWith(`${key}/`)).length;
+---
+
+<Shell title="카테고리" crumbs={[{ label: '카테고리' }]}>
+	<div class="page-head">
+		<h1>카테고리</h1>
+	</div>
+	<div class="cat-grid">
+		{CATEGORIES.map((top) => (
+			<section class="cat-card">
+				<h2>
+					<a href={categoryHref(top.slug)}>
+						<Icon name="folder" />
+						{top.name}
+					</a>
+					<span class="count">{count(top.slug)}</span>
+				</h2>
+				<p>{top.description}</p>
+				{top.subs.length > 0 && (
+					<ul>
+						{top.subs.map((sub) => (
+							<li>
+								<a href={categoryHref(`${top.slug}/${sub.slug}`)}>{sub.name}</a>
+								<span class="count">{count(`${top.slug}/${sub.slug}`)}</span>
+							</li>
+						))}
+					</ul>
+				)}
+			</section>
+		))}
+	</div>
+</Shell>
+
+<style>
+	.cat-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+		gap: 1.25rem;
+	}
+	.cat-card {
+		padding: 1.3rem 1.5rem;
+		border: 1px solid var(--border);
+		border-radius: 14px;
+		background: var(--card-bg);
+	}
+	.cat-card h2 {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin: 0;
+		font-size: 1.1rem;
+	}
+	.cat-card h2 a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		color: var(--heading);
+	}
+	.cat-card > p {
+		margin: 0.3rem 0 0;
+		font-size: 0.85rem;
+		color: var(--text-muted);
+	}
+	.cat-card ul {
+		margin: 1rem 0 0;
+		padding: 0.8rem 0 0;
+		border-top: 1px solid var(--border);
+		list-style: none;
+		font-size: 0.92rem;
+	}
+	.cat-card li {
+		display: flex;
+		justify-content: space-between;
+		padding: 0.25rem 0 0.25rem 1.7rem;
+	}
+	.cat-card li a {
+		color: var(--text);
+	}
+	.cat-card li a:hover {
+		color: var(--accent);
+	}
+</style>

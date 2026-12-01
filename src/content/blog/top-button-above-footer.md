@@ -167,7 +167,8 @@ $(function () {
 }
 ```
 
-주의할 점은 `.go-top-area`의 부모(`.wrap`)가 **footer를 포함하지 않아야** 한다는 것. footer까지 같은 부모 안에 있으면 sticky가 footer 영역까지 따라 내려가서 다시 겹친다.
+> [!WARNING]
+> `.go-top-area`의 부모(`.wrap`)가 **footer를 포함하지 않아야** 한다. footer까지 같은 부모 안에 있으면 sticky가 footer 영역까지 따라 내려가서 다시 겹친다.
 
 이 방식이면 노출/숨김만 JS로 처리하면 된다.
 

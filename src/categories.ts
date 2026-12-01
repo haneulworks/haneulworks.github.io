@@ -31,8 +31,8 @@ export const CATEGORIES = [
 	},
 	{
 		slug: 'weekly',
-		name: 'IT 위클리',
-		description: 'AI가 정리하는 주간 IT 이슈 — 국내 TOP3 · 해외 TOP3',
+		name: '주간 이슈',
+		description: '이번 주 국내·해외에서 가장 화제가 된 이슈 TOP3를 한눈에 정리합니다',
 		subs: [],
 	},
 ] as const;

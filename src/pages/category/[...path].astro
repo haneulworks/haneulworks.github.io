@@ -1,18 +1,15 @@
 ---
-import BaseHead from '../../components/BaseHead.astro';
-import Footer from '../../components/Footer.astro';
-import Header from '../../components/Header.astro';
-import PostList from '../../components/PostList.astro';
+import PostCard from '../../components/PostCard.astro';
 import { CATEGORIES, categoryHref } from '../../categories';
-import { SITE_TITLE } from '../../consts';
+import Shell from '../../layouts/Shell.astro';
 import { getPosts } from '../../lib/posts';
 
 export function getStaticPaths() {
 	return CATEGORIES.flatMap((top) => [
-		{ params: { path: top.slug }, props: { topSlug: top.slug, subSlug: undefined } },
+		{ params: { path: top.slug }, props: { topSlug: top.slug as string, subSlug: undefined as string | undefined } },
 		...top.subs.map((sub) => ({
 			params: { path: `${top.slug}/${sub.slug}` },
-			props: { topSlug: top.slug, subSlug: sub.slug },
+			props: { topSlug: top.slug as string, subSlug: sub.slug as string | undefined },
 		})),
 	]);
 }
@@ -25,74 +22,37 @@ const key = sub ? `${top.slug}/${sub.slug}` : top.slug;
 const posts = (await getPosts()).filter(
 	(p) => p.data.category === key || p.data.category?.startsWith(`${key}/`),
 );
-const pageTitle = sub ? `${sub.name} | ${top.name}` : top.name;
+const crumbs = [
+	{ label: '카테고리', href: '/categories/' },
+	sub ? { label: top.name, href: categoryHref(top.slug) } : { label: top.name },
+	...(sub ? [{ label: sub.name }] : []),
+];
 ---
 
-<!doctype html>
-<html lang="ko">
-	<head>
-		<BaseHead title={`${pageTitle} | ${SITE_TITLE}`} description={top.description} />
-		<style>
-			h1 {
-				margin-bottom: 0.2em;
-				font-size: 2em;
-			}
-			.lead {
-				margin-top: 0;
-				color: rgb(var(--gray));
-			}
-			.tabs {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.5em;
-				margin: 1.5em 0 0.5em;
-				padding: 0;
-				list-style: none;
-				font-size: 0.8em;
-			}
-			.tabs a {
-				display: block;
-				padding: 0.3em 0.9em;
-				border: 1px solid rgb(var(--gray-light));
-				border-radius: 999px;
-				background: #fff;
-				color: rgb(var(--gray-dark));
-				text-decoration: none;
-			}
-			.tabs a:hover {
-				border-color: var(--accent);
-			}
-			.tabs a[aria-current='page'] {
-				border-color: var(--accent);
-				background: var(--accent);
-				color: #fff;
-			}
-		</style>
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>{top.name}</h1>
-			<p class="lead">{top.description}</p>
-			{top.subs.length > 0 && (
-				<ul class="tabs">
-					<li>
-						<a href={categoryHref(top.slug)} aria-current={!sub ? 'page' : undefined}>전체</a>
-					</li>
-					{top.subs.map((s) => (
-						<li>
-							<a
-								href={categoryHref(`${top.slug}/${s.slug}`)}
-								aria-current={s.slug === sub?.slug ? 'page' : undefined}
-							>
-								{s.name}
-							</a>
-						</li>
-					))}
-				</ul>
-			)}
-			<PostList posts={posts} showCategory={!sub} />
-		</main>
-		<Footer />
-	</body>
-</html>
+<Shell title={sub ? `${sub.name} | ${top.name}` : top.name} description={top.description} crumbs={crumbs}>
+	<div class="page-head">
+		<h1>{sub ? sub.name : top.name} <span class="count">{posts.length}</span></h1>
+		<p>{top.description}</p>
+	</div>
+	{top.subs.length > 0 && (
+		<ul class="tabs">
+			<li>
+				<a href={categoryHref(top.slug)} aria-current={!sub ? 'page' : undefined}>전체</a>
+			</li>
+			{top.subs.map((s) => (
+				<li>
+					<a href={categoryHref(`${top.slug}/${s.slug}`)} aria-current={s.slug === sub?.slug ? 'page' : undefined}>
+						{s.name}
+					</a>
+				</li>
+			))}
+		</ul>
+	)}
+	{posts.length === 0 ? (
+		<p class="empty">아직 글이 없어요.</p>
+	) : (
+		<ul class="card-list">
+			{posts.map((post) => <PostCard post={post} showCategory={!sub} />)}
+		</ul>
+	)}
+</Shell>

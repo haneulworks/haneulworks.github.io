@@ -1,21 +1,167 @@
 ---
-import { type CollectionEntry, render } from 'astro:content';
-import { getPosts } from '../../lib/posts';
-import BlogPost from '../../layouts/BlogPost.astro';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import FormattedDate from '../../components/FormattedDate.astro';
+import Icon from '../../components/Icon.astro';
+import LevelBadge from '../../components/LevelBadge.astro';
+import { categoryHref, findCategory } from '../../categories';
+import { AUTHOR } from '../../consts';
+import Shell from '../../layouts/Shell.astro';
+import { getPosts, type Post, readingMinutes, tagHref } from '../../lib/posts';
 
 export async function getStaticPaths() {
-	const posts = await getPosts();
-	return posts.map((post) => ({
-		params: { slug: post.id },
-		props: post,
-	}));
+	const posts = await getPosts(); // 최신순
+	return posts.map((post, i) => {
+		// 관련 글: 같은 카테고리 우선, 그다음 태그가 겹치는 글
+		const score = (p: Post) =>
+			(p.data.category && p.data.category === post.data.category ? 3 : 0) +
+			p.data.tags.filter((t) => post.data.tags.includes(t)).length;
+		const related = posts
+			.filter((p) => p.id !== post.id)
+			.map((p) => ({ p, s: score(p) }))
+			.filter(({ s }) => s > 0)
+			.sort((a, b) => b.s - a.s)
+			.slice(0, 3)
+			.map(({ p }) => p);
+		return {
+			params: { slug: post.id },
+			props: { post, newer: posts[i - 1], older: posts[i + 1], related },
+		};
+	});
 }
-type Props = CollectionEntry<'blog'>;
 
-const post = Astro.props;
-const { Content } = await render(post);
+interface Props {
+	post: Post;
+	newer?: Post;
+	older?: Post;
+	related: Post[];
+}
+
+const { post, newer, older, related } = Astro.props;
+const { Content, headings } = await render(post);
+const { title, description, pubDate, updatedDate, heroImage, category, level, tags } = post.data;
+const minutes = readingMinutes(post.body);
+
+const { top, sub } = category ? findCategory(category) : { top: undefined, sub: undefined };
+const crumbs = [
+	...(top ? [{ label: top.name, href: categoryHref(top.slug) }] : []),
+	...(top && sub ? [{ label: sub.name, href: categoryHref(`${top.slug}/${sub.slug}`) }] : []),
+	{ label: title },
+];
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
-<BlogPost {...post.data}>
-	<Content />
-</BlogPost>
+<Shell title={title} description={description} image={heroImage} crumbs={crumbs} headings={headings}>
+	<article>
+		<header class="post-head">
+			{level && <LevelBadge level={level} />}
+			<h1>{title}</h1>
+			<ul class="meta">
+				<li>
+					<Icon name="calendar" size={15} />
+					작성 <strong><FormattedDate date={pubDate} /></strong>
+				</li>
+				{updatedDate && (
+					<li>
+						<Icon name="edit" size={15} />
+						수정 <strong><FormattedDate date={updatedDate} /></strong>
+					</li>
+				)}
+				<li>
+					<Icon name="user" size={15} />
+					{AUTHOR}
+				</li>
+				<li>
+					<Icon name="clock" size={15} />
+					<span><strong>{minutes}분</strong> 분량</span>
+				</li>
+			</ul>
+		</header>
+
+		{heroImage && <Image class="hero" src={heroImage} alt="" width={1200} height={600} />}
+
+		{toc.length > 0 && (
+			<details class="toc-mobile">
+				<summary>목차</summary>
+				<ul class="toc">
+					{toc.map((h) => (
+						<li class={`depth-${h.depth}`}>
+							<a href={`#${h.slug}`}>{h.text}</a>
+						</li>
+					))}
+				</ul>
+			</details>
+		)}
+
+		<div class="prose">
+			<Content />
+		</div>
+
+		<footer class="post-tail">
+			{tags.length > 0 && (
+				<div class="tag-cloud">
+					{tags.map((tag) => (
+						<a class="tag-chip" href={tagHref(tag)}>#{tag}</a>
+					))}
+				</div>
+			)}
+			{top && (
+				<p class="license">
+					<Icon name="folder" size={14} /> <a href={categoryHref(category!)}>{[top.name, sub?.name].filter(Boolean).join(' › ')}</a>
+				</p>
+			)}
+
+			{(older || newer) && (
+				<nav class="post-nav" aria-label="이전·다음 글">
+					{older && (
+						<a class="prev" href={`/blog/${older.id}/`}>
+							<small>이전 글</small>
+							{older.data.title}
+						</a>
+					)}
+					{newer && (
+						<a class="next" href={`/blog/${newer.id}/`}>
+							<small>다음 글</small>
+							{newer.data.title}
+						</a>
+					)}
+				</nav>
+			)}
+		</footer>
+	</article>
+
+	{related.length > 0 && (
+		<section class="related">
+			<h2>같이 읽어볼 글</h2>
+			<ul class="related-list">
+				{related.map((p) => (
+					<li>
+						<a href={`/blog/${p.id}/`}>
+							<FormattedDate date={p.data.pubDate} />
+							<strong>{p.data.title}</strong>
+							<p>{p.data.description}</p>
+						</a>
+					</li>
+				))}
+			</ul>
+		</section>
+	)}
+</Shell>
+
+<style>
+	.hero {
+		width: 100%;
+		height: auto;
+		margin-bottom: 2rem;
+		border-radius: 14px;
+	}
+	.license {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		margin: 0;
+	}
+	.license a {
+		color: var(--text-muted);
+	}
+</style>

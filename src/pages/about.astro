@@ -1,14 +1,26 @@
 ---
-import Layout from '../layouts/BlogPost.astro';
+import Shell from '../layouts/Shell.astro';
 ---
 
-<Layout title="소개" description="haneul dev note 소개" pubDate={new Date('2026-12-01')}>
-	<p>웹 퍼블리셔입니다. HTML·CSS로 화면을 만들고, 개발이 필요한 부분은 AI(Claude Code)와 함께 작업하고 있습니다.</p>
-	<p>작업하면서 직접 겪고 해결한 것들을 기록합니다.</p>
-	<h2>AI와 함께 쓰는 방식</h2>
-	<ul>
-		<li>글의 주제와 예제는 실제 작업에서 나온 것입니다.</li>
-		<li>AI는 글 구조 정리, 오래된 내용 점검, 최신 방식 확인에 활용합니다.</li>
-		<li><a href="/category/weekly/">IT 위클리</a>는 AI가 정리한 주간 이슈 요약이며, 글마다 원문 링크를 함께 둡니다.</li>
-	</ul>
-</Layout>
+<Shell title="소개" description="haneul dev note 소개" crumbs={[{ label: '소개' }]}>
+	<header class="post-head">
+		<h1>소개</h1>
+	</header>
+	<div class="prose">
+		<p>웹 퍼블리셔입니다. HTML·CSS로 화면을 만들고, 개발이 필요한 부분은 AI(Claude Code)와 함께 작업하고 있습니다.</p>
+		<p>작업하면서 직접 겪고 해결한 것들을 기록합니다.</p>
+		<h2>AI와 함께 쓰는 방식</h2>
+		<ul>
+			<li>글의 주제와 예제는 실제 작업에서 나온 것입니다.</li>
+			<li>AI는 글 구조 정리, 오래된 내용 점검, 최신 방식 확인에 활용합니다.</li>
+			<li><a href="/category/weekly/">주간 이슈</a>는 정치·경제·연예·사회 등 분야 상관없이 한 주 동안 가장 화제가 된 국내·해외 이슈를 AI가 정리한 글이며, 글마다 원문 링크를 함께 둡니다.</li>
+		</ul>
+		<h2>글 난이도</h2>
+		<ul>
+			<li><strong>기본</strong> — 용어·개념 정리, 처음 접해도 바로 따라할 수 있는 내용</li>
+			<li><strong>초급</strong> — 실무 1~2년차가 자주 쓰는 기본 구현</li>
+			<li><strong>중급</strong> — 성능·접근성·구조까지 고려한 실무 구현</li>
+			<li><strong>고급</strong> — 브라우저 동작 원리, 설계 판단이 필요한 내용</li>
+		</ul>
+	</div>
+</Shell>

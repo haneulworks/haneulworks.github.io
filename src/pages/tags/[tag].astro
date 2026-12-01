@@ -1,0 +1,29 @@
+---
+import FormattedDate from '../../components/FormattedDate.astro';
+import Shell from '../../layouts/Shell.astro';
+import { getPosts, getTagCounts, tagSlug } from '../../lib/posts';
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return (await getTagCounts()).map(([tag]) => ({
+		params: { tag: tagSlug(tag) },
+		props: { tag, posts: posts.filter((p) => p.data.tags.includes(tag)) },
+	}));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<Shell title={`#${tag}`} crumbs={[{ label: '태그', href: '/tags/' }, { label: tag }]}>
+	<div class="page-head">
+		<h1># {tag} <span class="count">{posts.length}</span></h1>
+	</div>
+	<ul class="simple-list">
+		{posts.map((p) => (
+			<li>
+				<a href={`/blog/${p.id}/`}>{p.data.title}</a>
+				<FormattedDate date={p.data.pubDate} />
+			</li>
+		))}
+	</ul>
+</Shell>

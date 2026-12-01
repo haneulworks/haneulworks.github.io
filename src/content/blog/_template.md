@@ -14,6 +14,7 @@ category: 'dev/html-css'
 # 난이도: basic(기본) | beginner(초급) | intermediate(중급) | advanced(고급)
 level: 'beginner'
 tags: ['CSS']
+# pin: true   # 홈 목록 맨 위에 고정
 draft: true
 ---
 
@@ -24,5 +25,8 @@ draft: true
 ```css
 /* 코드 */
 ```
+
+> [!TIP]
+> 알림 박스: [!TIP] 팁 / [!INFO] 참고 / [!WARNING] 주의 / [!DANGER] 위험
 
 ## 정리

@@ -1,0 +1,232 @@
+// 사이트 공통 동작: 다크 모드, 모바일 사이드바, 검색, 코드 복사, 목차 강조, TOP 버튼
+
+interface SearchItem {
+	title: string;
+	url: string;
+	description: string;
+	category: string;
+	tags: string[];
+	date: string;
+	text: string;
+}
+
+const LANG_LABEL: Record<string, string> = {
+	js: 'JavaScript',
+	javascript: 'JavaScript',
+	ts: 'TypeScript',
+	typescript: 'TypeScript',
+	html: 'HTML',
+	css: 'CSS',
+	scss: 'SCSS',
+	json: 'JSON',
+	bash: 'Shell',
+	sh: 'Shell',
+	shell: 'Shell',
+	powershell: 'PowerShell',
+	yaml: 'YAML',
+	md: 'Markdown',
+	markdown: 'Markdown',
+	php: 'PHP',
+	vue: 'Vue',
+	plaintext: 'Text',
+	text: 'Text',
+};
+
+function initTheme() {
+	document.querySelector('.theme-toggle')?.addEventListener('click', () => {
+		const root = document.documentElement;
+		const dark = root.dataset.theme !== 'dark';
+		if (dark) root.dataset.theme = 'dark';
+		else delete root.dataset.theme;
+		localStorage.setItem('theme', dark ? 'dark' : 'light');
+	});
+}
+
+function initSidebar() {
+	const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+	const setOpen = (open: boolean) => {
+		document.body.classList.toggle('sidebar-open', open);
+		btn?.setAttribute('aria-expanded', String(open));
+	};
+	btn?.addEventListener('click', () => setOpen(!document.body.classList.contains('sidebar-open')));
+	document.querySelector('[data-close-sidebar]')?.addEventListener('click', () => setOpen(false));
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape') setOpen(false);
+	});
+}
+
+function escapeHtml(s: string) {
+	return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+}
+
+function highlight(text: string, words: string[]) {
+	let html = escapeHtml(text);
+	for (const w of words) {
+		if (!w) continue;
+		const re = new RegExp(escapeHtml(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+		html = html.replace(re, (m) => `<mark>${m}</mark>`);
+	}
+	return html;
+}
+
+function initSearch() {
+	const wrap = document.querySelector<HTMLElement>('.search');
+	const input = wrap?.querySelector<HTMLInputElement>('input');
+	const box = wrap?.querySelector<HTMLElement>('.search-results');
+	if (!wrap || !input || !box) return;
+
+	let index: SearchItem[] | null = null;
+	const load = async () => {
+		if (!index) index = await fetch('/search.json').then((r) => r.json());
+		return index!;
+	};
+
+	const close = () => {
+		box.hidden = true;
+		wrap.classList.remove('is-open');
+	};
+
+	// 모바일: 돋보기 아이콘 눌러서 검색창 펼치기
+	wrap.querySelector('.search-box')?.addEventListener('click', () => {
+		wrap.classList.add('is-open');
+		input.focus();
+	});
+
+	input.addEventListener('focus', load, { once: true });
+	input.addEventListener('input', async () => {
+		const q = input.value.trim().toLowerCase();
+		if (!q) {
+			box.hidden = true;
+			return;
+		}
+		const words = q.split(/\s+/);
+		const items = (await load()).filter((item) => {
+			const hay = [item.title, item.description, item.category, item.tags.join(' '), item.text].join(' ').toLowerCase();
+			return words.every((w) => hay.includes(w));
+		});
+		box.innerHTML = items.length
+			? items
+					.slice(0, 10)
+					.map(
+						(item) =>
+							`<a href="${item.url}" role="option"><strong>${highlight(item.title, words)}</strong><small>${escapeHtml(
+								[item.category, item.date].filter(Boolean).join(' · '),
+							)}</small></a>`,
+					)
+					.join('')
+			: '<p class="search-empty">검색 결과가 없어요.</p>';
+		box.hidden = false;
+	});
+
+	input.addEventListener('keydown', (e) => {
+		if (e.key === 'ArrowDown') {
+			e.preventDefault();
+			box.querySelector<HTMLAnchorElement>('a')?.focus();
+		}
+	});
+	box.addEventListener('keydown', (e) => {
+		const links = [...box.querySelectorAll<HTMLAnchorElement>('a')];
+		const i = links.indexOf(document.activeElement as HTMLAnchorElement);
+		if (e.key === 'ArrowDown') {
+			e.preventDefault();
+			links[Math.min(i + 1, links.length - 1)]?.focus();
+		} else if (e.key === 'ArrowUp') {
+			e.preventDefault();
+			if (i <= 0) input.focus();
+			else links[i - 1].focus();
+		}
+	});
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape') {
+			close();
+			input.blur();
+		}
+		// "/" 키로 검색창 바로 이동
+		if (e.key === '/' && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) {
+			e.preventDefault();
+			wrap.classList.add('is-open');
+			input.focus();
+		}
+	});
+	document.addEventListener('click', (e) => {
+		if (!wrap.contains(e.target as Node)) close();
+	});
+}
+
+function initCodeBlocks() {
+	document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {
+		if (pre.parentElement?.classList.contains('code-block')) return;
+		const lang = (pre.dataset.language ?? '').toLowerCase();
+		const block = document.createElement('div');
+		block.className = 'code-block';
+		block.innerHTML = `<div class="code-header"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lang">${
+			LANG_LABEL[lang] ?? lang.toUpperCase()
+		}</span><button type="button" class="code-copy" aria-label="코드 복사">복사</button></div>`;
+		pre.replaceWith(block);
+		block.appendChild(pre);
+
+		const btn = block.querySelector<HTMLButtonElement>('.code-copy')!;
+		btn.addEventListener('click', async () => {
+			await navigator.clipboard.writeText(pre.innerText.replace(/\n$/, ''));
+			btn.textContent = '복사됨';
+			btn.classList.add('copied');
+			setTimeout(() => {
+				btn.textContent = '복사';
+				btn.classList.remove('copied');
+			}, 1500);
+		});
+	});
+}
+
+function initToc() {
+	const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc] a')];
+	if (!links.length) return;
+	const targets = links
+		.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+		.filter((el): el is HTMLElement => !!el);
+
+	const update = () => {
+		const offset = 100;
+		let current = targets[0];
+		for (const el of targets) {
+			if (el.getBoundingClientRect().top - offset <= 0) current = el;
+		}
+		links.forEach((a) => a.classList.toggle('active', decodeURIComponent(a.hash.slice(1)) === current?.id));
+	};
+	let ticking = false;
+	window.addEventListener(
+		'scroll',
+		() => {
+			if (ticking) return;
+			ticking = true;
+			requestAnimationFrame(() => {
+				ticking = false;
+				update();
+			});
+		},
+		{ passive: true },
+	);
+	update();
+}
+
+function initBackToTop() {
+	const btn = document.querySelector<HTMLButtonElement>('.back-to-top');
+	if (!btn) return;
+	const update = () => btn.classList.toggle('is-show', window.scrollY > 400);
+	window.addEventListener('scroll', update, { passive: true });
+	update();
+	btn.addEventListener('click', () => {
+		const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+		document.querySelector<HTMLElement>('#main')?.focus({ preventScroll: true });
+	});
+}
+
+export function initSite() {
+	initTheme();
+	initSidebar();
+	initSearch();
+	initCodeBlocks();
+	initToc();
+	initBackToTop();
+}

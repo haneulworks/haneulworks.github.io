@@ -1,0 +1,48 @@
+---
+// 홈: 카드형 글 목록 (고정 글 먼저, 10개씩 페이지 나눔)
+import type { GetStaticPaths } from 'astro';
+import Icon from '../components/Icon.astro';
+import PostCard from '../components/PostCard.astro';
+import { SITE_TITLE } from '../consts';
+import Shell from '../layouts/Shell.astro';
+import { getPosts, sortPinnedFirst } from '../lib/posts';
+
+export const getStaticPaths = (async ({ paginate }) => {
+	const posts = sortPinnedFirst(await getPosts());
+	return paginate(posts, { pageSize: 10 });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const pages = Array.from({ length: page.lastPage }, (_, i) => i + 1);
+const pageHref = (n: number) => (n === 1 ? '/' : `/${n}/`);
+---
+
+<Shell title={SITE_TITLE} crumbs={page.currentPage > 1 ? [{ label: `${page.currentPage} 페이지` }] : []}>
+	{page.data.length === 0 ? (
+		<p class="empty">아직 글이 없어요.</p>
+	) : (
+		<ul class="card-list">
+			{page.data.map((post) => <PostCard post={post} />)}
+		</ul>
+	)}
+
+	{page.lastPage > 1 && (
+		<nav aria-label="페이지 이동">
+			<ul class="pagination">
+				{page.url.prev && (
+					<li>
+						<a href={page.url.prev} aria-label="이전 페이지"><Icon name="chevron-left" /></a>
+					</li>
+				)}
+				{pages.map((n) => (
+					<li>{n === page.currentPage ? <span aria-current="page">{n}</span> : <a href={pageHref(n)}>{n}</a>}</li>
+				))}
+				{page.url.next && (
+					<li>
+						<a href={page.url.next} aria-label="다음 페이지"><Icon name="chevron-right" /></a>
+					</li>
+				)}
+			</ul>
+		</nav>
+	)}
+</Shell>

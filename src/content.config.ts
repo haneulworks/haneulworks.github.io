@@ -19,6 +19,8 @@ const blog = defineCollection({
 			// 난이도 — basic(기본) | beginner(초급) | intermediate(중급) | advanced(고급)
 			level: z.enum(LEVEL_KEYS).optional(),
 			tags: z.array(z.string()).default([]),
+			// true 이면 홈 목록 맨 위에 고정
+			pin: z.boolean().default(false),
 			// true 이면 로컬(dev)에서만 보이고 배포 빌드에서는 빠짐
 			draft: z.boolean().default(false),
 		}),

@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import { categoryHref, categoryLabel } from '../categories';
+import type { Post } from '../lib/posts';
+import FormattedDate from './FormattedDate.astro';
+import Icon from './Icon.astro';
+import LevelBadge from './LevelBadge.astro';
+
+interface Props {
+	post: Post;
+	showCategory?: boolean;
+}
+
+const { post, showCategory = true } = Astro.props;
+const { title, description, pubDate, category, level, heroImage, pin } = post.data;
+---
+
+<li class="card">
+	<div class="card-body">
+		<h2 class="card-title">
+			{level && <LevelBadge level={level} />}
+			<a href={`/blog/${post.id}/`}>{title}</a>
+		</h2>
+		<p class="card-desc">{description}</p>
+		<ul class="meta">
+			<li>
+				<Icon name="calendar" size={15} />
+				<FormattedDate date={pubDate} />
+			</li>
+			{showCategory && category && (
+				<li>
+					<Icon name="folder" size={15} />
+					<a href={categoryHref(category)}>{categoryLabel(category)}</a>
+				</li>
+			)}
+			{pin && (
+				<li class="pin-mark" title="고정된 글">
+					<Icon name="pin" size={15} />
+				</li>
+			)}
+		</ul>
+	</div>
+	{heroImage && (
+		<div class="card-thumb">
+			<Image src={heroImage} alt="" width={600} height={300} />
+		</div>
+	)}
+</li>

@@ -1,0 +1,79 @@
+---
+import Shell from '../layouts/Shell.astro';
+import { getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+const byYear = new Map<number, typeof posts>();
+for (const p of posts) {
+	const y = p.data.pubDate.getFullYear();
+	byYear.set(y, [...(byYear.get(y) ?? []), p]);
+}
+const md = (d: Date) => `${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+---
+
+<Shell title="아카이브" crumbs={[{ label: '아카이브' }]}>
+	<div class="page-head">
+		<h1>아카이브 <span class="count">{posts.length}</span></h1>
+	</div>
+	{[...byYear.entries()].map(([year, list]) => (
+		<section class="year">
+			<h2>{year}</h2>
+			<ul class="timeline">
+				{list.map((p) => (
+					<li>
+						<time datetime={p.data.pubDate.toISOString()}>{md(p.data.pubDate)}</time>
+						<a href={`/blog/${p.id}/`}>{p.data.title}</a>
+					</li>
+				))}
+			</ul>
+		</section>
+	))}
+</Shell>
+
+<style>
+	.year h2 {
+		margin: 0 0 0.8rem;
+		font-size: 1.25rem;
+	}
+	.timeline {
+		margin: 0 0 2.5rem;
+		padding: 0 0 0 1.4rem;
+		list-style: none;
+		border-left: 2px solid var(--border);
+	}
+	.timeline li {
+		position: relative;
+		display: flex;
+		gap: 1.2rem;
+		padding: 0.45rem 0;
+	}
+	.timeline li::before {
+		content: '';
+		position: absolute;
+		left: calc(-1.4rem - 6px);
+		top: 50%;
+		width: 10px;
+		height: 10px;
+		border: 2px solid var(--border);
+		border-radius: 50%;
+		background: var(--bg);
+		transform: translateY(-50%);
+	}
+	.timeline li:hover::before {
+		border-color: var(--accent);
+	}
+	.timeline time {
+		flex-shrink: 0;
+		width: 3.2em;
+		font-size: 0.85rem;
+		font-variant-numeric: tabular-nums;
+		color: var(--text-muted);
+		line-height: 1.9;
+	}
+	.timeline a {
+		color: var(--text);
+	}
+	.timeline a:hover {
+		color: var(--accent);
+	}
+</style>
