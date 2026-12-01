@@ -31,12 +31,12 @@ export const CATEGORIES = [
 		],
 	},
 	{
-		slug: 'reference',
-		name: '레퍼런스',
-		description: '필요할 때 찾아보는 목록',
+		slug: 'cheatsheet',
+		name: '치트시트',
+		description: '필요할 때 빠르게 찾아보는 정리 모음',
 		subs: [
 			{ slug: 'shortcuts', name: '단축키' },
-			{ slug: 'bookmarks', name: '북마크' },
+			{ slug: 'sites', name: '추천 사이트' },
 		],
 	},
 	{

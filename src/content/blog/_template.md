@@ -10,7 +10,7 @@ pubDate: '2026-12-01'
 # 카테고리 (하나만): dev/html-css | dev/javascript | dev/etc
 #                  ai/tools | ai/prompts | ai/cases
 #                  tools/editor | tools/git | tools/terminal
-#                  reference/shortcuts | reference/bookmarks | weekly
+#                  cheatsheet/shortcuts | cheatsheet/sites | weekly
 category: 'dev/html-css'
 # 난이도: basic(기본) | beginner(초급) | intermediate(중급) | advanced(고급)
 level: 'beginner'
