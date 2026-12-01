@@ -7,6 +7,10 @@ description: '목록·검색 결과에 보일 한 줄 요약'
 pubDate: '2026-12-01'
 # updatedDate: '2026-12-10'
 # heroImage: './images/파일명.png'
+# 카테고리 (하나만): dev/html-css | dev/javascript | dev/etc
+#                  tools/editor | tools/git | tools/terminal
+#                  reference/shortcuts | reference/bookmarks | weekly
+category: 'dev/html-css'
 tags: ['CSS']
 draft: true
 ---

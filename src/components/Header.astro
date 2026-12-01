@@ -1,4 +1,5 @@
 ---
+import { CATEGORIES, categoryHref } from '../categories';
 import { GITHUB_URL, SITE_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
 ---
@@ -9,8 +10,8 @@ import HeaderLink from './HeaderLink.astro';
 			<a href="/">{SITE_TITLE}</a>
 		</h2>
 		<div class="internal-links">
-			<HeaderLink href="/">홈</HeaderLink>
-			<HeaderLink href="/blog">글</HeaderLink>
+			<HeaderLink href="/blog">전체</HeaderLink>
+			{CATEGORIES.map((c) => <HeaderLink href={categoryHref(c.slug)}>{c.name}</HeaderLink>)}
 			<HeaderLink href="/about">소개</HeaderLink>
 		</div>
 		<div class="social-links">
@@ -57,7 +58,27 @@ import HeaderLink from './HeaderLink.astro';
 	.social-links a {
 		display: flex;
 	}
+	.internal-links {
+		display: flex;
+		white-space: nowrap;
+	}
 	@media (max-width: 720px) {
+		nav {
+			flex-wrap: wrap;
+		}
+		h2 {
+			padding: 0.8em 0.5em 0;
+		}
+		/* 모바일: 메뉴를 한 줄 가로 스크롤로 */
+		.internal-links {
+			width: 100%;
+			overflow-x: auto;
+			scrollbar-width: none;
+			font-size: 0.85em;
+		}
+		.internal-links a {
+			padding: 0.7em 0.5em;
+		}
 		.social-links {
 			display: none;
 		}

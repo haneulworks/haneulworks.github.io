@@ -1,0 +1,98 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import PostList from '../../components/PostList.astro';
+import { CATEGORIES, categoryHref } from '../../categories';
+import { SITE_TITLE } from '../../consts';
+import { getPosts } from '../../lib/posts';
+
+export function getStaticPaths() {
+	return CATEGORIES.flatMap((top) => [
+		{ params: { path: top.slug }, props: { topSlug: top.slug, subSlug: undefined } },
+		...top.subs.map((sub) => ({
+			params: { path: `${top.slug}/${sub.slug}` },
+			props: { topSlug: top.slug, subSlug: sub.slug },
+		})),
+	]);
+}
+
+const { topSlug, subSlug } = Astro.props;
+const top = CATEGORIES.find((c) => c.slug === topSlug)!;
+const sub = top.subs.find((s) => s.slug === subSlug);
+const key = sub ? `${top.slug}/${sub.slug}` : top.slug;
+
+const posts = (await getPosts()).filter(
+	(p) => p.data.category === key || p.data.category?.startsWith(`${key}/`),
+);
+const pageTitle = sub ? `${sub.name} | ${top.name}` : top.name;
+---
+
+<!doctype html>
+<html lang="ko">
+	<head>
+		<BaseHead title={`${pageTitle} | ${SITE_TITLE}`} description={top.description} />
+		<style>
+			h1 {
+				margin-bottom: 0.2em;
+				font-size: 2em;
+			}
+			.lead {
+				margin-top: 0;
+				color: rgb(var(--gray));
+			}
+			.tabs {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5em;
+				margin: 1.5em 0 0.5em;
+				padding: 0;
+				list-style: none;
+				font-size: 0.8em;
+			}
+			.tabs a {
+				display: block;
+				padding: 0.3em 0.9em;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 999px;
+				background: #fff;
+				color: rgb(var(--gray-dark));
+				text-decoration: none;
+			}
+			.tabs a:hover {
+				border-color: var(--accent);
+			}
+			.tabs a[aria-current='page'] {
+				border-color: var(--accent);
+				background: var(--accent);
+				color: #fff;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>{top.name}</h1>
+			<p class="lead">{top.description}</p>
+			{top.subs.length > 0 && (
+				<ul class="tabs">
+					<li>
+						<a href={categoryHref(top.slug)} aria-current={!sub ? 'page' : undefined}>전체</a>
+					</li>
+					{top.subs.map((s) => (
+						<li>
+							<a
+								href={categoryHref(`${top.slug}/${s.slug}`)}
+								aria-current={s.slug === sub?.slug ? 'page' : undefined}
+							>
+								{s.name}
+							</a>
+						</li>
+					))}
+				</ul>
+			)}
+			<PostList posts={posts} showCategory={!sub} />
+		</main>
+		<Footer />
+	</body>
+</html>

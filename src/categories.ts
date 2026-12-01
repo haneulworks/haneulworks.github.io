@@ -1,0 +1,62 @@
+// 카테고리(메뉴) 구조 — 여기만 고치면 헤더 메뉴·카테고리 페이지·글 frontmatter 검증에 모두 반영됩니다.
+export const CATEGORIES = [
+	{
+		slug: 'dev',
+		name: '개발',
+		description: '작업하면서 알게 된 것들',
+		subs: [
+			{ slug: 'html-css', name: 'HTML·CSS' },
+			{ slug: 'javascript', name: 'JavaScript' },
+			{ slug: 'etc', name: '기타' },
+		],
+	},
+	{
+		slug: 'tools',
+		name: '도구',
+		description: '개발 환경 설정과 도구 사용법',
+		subs: [
+			{ slug: 'editor', name: '에디터' },
+			{ slug: 'git', name: 'Git·GitHub' },
+			{ slug: 'terminal', name: '터미널·서버' },
+		],
+	},
+	{
+		slug: 'reference',
+		name: '레퍼런스',
+		description: '필요할 때 찾아보는 목록',
+		subs: [
+			{ slug: 'shortcuts', name: '단축키' },
+			{ slug: 'bookmarks', name: '북마크' },
+		],
+	},
+	{
+		slug: 'weekly',
+		name: 'IT 위클리',
+		description: 'AI가 정리하는 주간 IT 이슈 — 국내 TOP3 · 해외 TOP3',
+		subs: [],
+	},
+] as const;
+
+type Top = (typeof CATEGORIES)[number];
+
+/** frontmatter `category` 에 쓸 수 있는 값: 하위 분류가 있으면 'dev/css' 형태, 없으면 'weekly' */
+export const CATEGORY_KEYS = CATEGORIES.flatMap((c: Top) =>
+	c.subs.length ? c.subs.map((s) => `${c.slug}/${s.slug}`) : [c.slug],
+) as [string, ...string[]];
+
+export function categoryHref(key: string) {
+	return `/category/${key}/`;
+}
+
+/** 'dev/html-css' → { top, sub } */
+export function findCategory(key: string) {
+	const [topSlug, subSlug] = key.split('/');
+	const top = CATEGORIES.find((c) => c.slug === topSlug);
+	const sub = top?.subs.find((s) => s.slug === subSlug);
+	return { top, sub };
+}
+
+export function categoryLabel(key: string) {
+	const { top, sub } = findCategory(key);
+	return [top?.name, sub?.name].filter(Boolean).join(' › ');
+}
