@@ -19,8 +19,8 @@
 	--text: #34363c;
 	--text-muted: #6b7280;
 	--heading: #1f2328;
-	--accent: #2d5be3;
-	--accent-soft: rgba(45, 91, 227, 0.1);
+	--accent: #2a72c9; /* 오션 블루 — 흰 배경 대비 4.83:1 */
+	--accent-soft: rgba(42, 114, 201, 0.1);
 	--code-inline-bg: #eef1f5;
 	--code-bg: #f6f8fa;
 	--code-header: #eceff3;
@@ -45,8 +45,8 @@
 	--text: #b5b7bb;
 	--text-muted: #8a8d93;
 	--heading: #dedfe1;
-	--accent: #8ab4f8;
-	--accent-soft: rgba(138, 180, 248, 0.14);
+	--accent: #7fb0ec; /* 다크 배경 대비 7.63:1 */
+	--accent-soft: rgba(127, 176, 236, 0.14);
 	--code-inline-bg: #2b2c30;
 	--code-bg: #18181b;
 	--code-header: #232327;
@@ -297,6 +297,12 @@ h4 {
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
+}
+.breadcrumb a {
+	color: var(--text-muted);
+}
+.breadcrumb a:hover {
+	color: var(--accent);
 }
 .breadcrumb li + li::before {
 	content: '›';
