@@ -11,6 +11,16 @@ export const CATEGORIES = [
 		],
 	},
 	{
+		slug: 'ai',
+		name: '에이전트 노트',
+		description: 'AI 에이전트를 활용해 작업한 방법과 기록',
+		subs: [
+			{ slug: 'tools', name: '도구 사용법' },
+			{ slug: 'prompts', name: '프롬프트 모음' },
+			{ slug: 'cases', name: '실전 기록' },
+		],
+	},
+	{
 		slug: 'tools',
 		name: '도구',
 		description: '개발 환경 설정과 도구 사용법',
