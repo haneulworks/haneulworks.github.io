@@ -6,8 +6,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	// TODO: GitHub 아이디 확정 후 교체 (저장소 이름을 USERNAME.github.io 로 만들면 base 설정 불필요)
-	site: 'https://USERNAME.github.io',
+	site: 'https://haneulworks.github.io',
 	integrations: [mdx(), sitemap()],
 	fonts: [
 		{
