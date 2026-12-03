@@ -1,4 +1,5 @@
-// 사이트 공통 동작: 다크 모드, 모바일 사이드바, 검색, 코드 복사, 목차 강조, TOP 버튼
+// 사이트 공통 동작: 다크 모드, 모바일 사이드바, 검색, 코드 복사, 코드 미리보기, 목차 강조, TOP 버튼
+import { initDemos } from './demo';
 
 interface SearchItem {
 	title: string;
@@ -227,6 +228,7 @@ export function initSite() {
 	initSidebar();
 	initSearch();
 	initCodeBlocks();
+	initDemos();
 	initToc();
 	initBackToTop();
 }

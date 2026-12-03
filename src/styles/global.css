@@ -890,6 +890,134 @@ pre > code {
 	color: #1a8f4c;
 }
 
+/* 코드 미리보기(데모) — ```css demo 처럼 쓴 코드의 실행 결과 */
+.demo {
+	margin: 0 0 1.5em;
+	overflow: hidden;
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	background: var(--code-bg);
+}
+.demo-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	min-height: 38px;
+	padding: 0.25rem 0.6rem 0.25rem 1rem;
+	background: var(--code-header);
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: var(--text-muted);
+}
+.demo-title::before {
+	content: '';
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-right: 0.45rem;
+	border-radius: 50%;
+	background: var(--accent);
+	vertical-align: 1px;
+}
+.demo-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 0.25rem;
+}
+.demo-btn {
+	padding: 0.25rem 0.55rem;
+	border: 0;
+	border-radius: 6px;
+	background: none;
+	font: inherit;
+	color: var(--text); /* 헤더 배경 대비 10.4:1 (다크 7.8:1) */
+	cursor: pointer;
+}
+.demo-btn:hover {
+	background: var(--accent-soft);
+	color: var(--accent);
+}
+.demo-btn-edit,
+.demo-btn-edit:hover {
+	background: var(--accent);
+	color: var(--bg); /* 라이트 4.83:1, 다크 7.63:1 */
+}
+.demo-editor {
+	border-bottom: 1px solid var(--border);
+}
+.demo-tabs {
+	display: flex;
+	gap: 0.25rem;
+	padding: 0.5rem 0.75rem 0;
+	border-bottom: 1px solid var(--border);
+}
+.demo-tab {
+	margin-bottom: -1px;
+	padding: 0.35rem 0.8rem;
+	border: 1px solid transparent;
+	border-radius: 6px 6px 0 0;
+	background: none;
+	font-size: 0.78rem;
+	font-weight: 600;
+	color: var(--text-muted);
+	cursor: pointer;
+}
+.demo-tab[aria-selected='true'] {
+	border-color: var(--border);
+	border-bottom-color: var(--code-bg);
+	background: var(--code-bg);
+	color: var(--accent);
+}
+.demo-code {
+	display: block;
+	width: 100%;
+	min-height: 200px;
+	max-height: 60vh;
+	padding: 1rem 1.2rem;
+	border: 0;
+	background: var(--code-bg);
+	color: var(--text);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.85rem;
+	line-height: 1.65;
+	tab-size: 2;
+	resize: vertical;
+	white-space: pre;
+	overflow: auto;
+}
+.demo-code:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: -2px;
+}
+.demo-hint {
+	margin: 0;
+	padding: 0.4rem 1.2rem 0.6rem;
+	font-size: 0.75rem;
+	color: var(--text-muted);
+}
+.demo-frame {
+	background: #fff;
+}
+.demo-frame iframe {
+	display: block;
+	width: 100%;
+	height: 120px;
+	border: 0;
+}
+.demo-error {
+	margin: 0;
+	padding: 0.5rem 1rem;
+	border-top: 1px solid var(--border);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.8rem;
+	color: #b42318; /* 코드 배경(#f6f8fa) 대비 6.2:1 */
+}
+[data-theme='dark'] .demo-error {
+	color: #ff8a80; /* 다크 코드 배경 대비 7.7:1 */
+}
+
 /* 표 */
 table {
 	width: 100%;

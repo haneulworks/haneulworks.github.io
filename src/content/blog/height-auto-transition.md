@@ -1,5 +1,5 @@
 ---
-title: '아코디언 컨텐츠 내용에 맞게 CSS로 높이 auto 구현 (grid-template-rows)'
+title: '아코디언 높이 auto 구현'
 description: '아코디언을 열 때 height: auto는 transition이 안 먹는다. grid-template-rows 0fr → 1fr로 JS 없이 높이를 펼치고, 포커스·padding 문제와 max-height 방식과의 차이까지 정리.'
 pubDate: '2026-12-02'
 category: 'dev/html-css'
@@ -111,7 +111,15 @@ grid 방식의 지원 범위는 Chrome·Edge 107, Firefox 66, Safari 16부터다
 
 원래 코드는 `:hover`로 열리는데, 이러면 키보드로는 열 수 없고 모바일에서도 동작이 애매하다. 실제 아코디언으로 쓸 거라면 버튼으로 열고 닫게 바꾸는 게 낫다.
 
-```html
+```css demo hidden
+body { margin: 24px; }
+.accordion { max-width: 420px; overflow: hidden; border: 1px solid #d0d7de; border-radius: 8px; }
+.accordion h2 { margin: 0; font-size: 16px; }
+.accordion-btn { width: 100%; padding: 14px 20px; border: 0; background: #f6f8fa; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.accordion-btn:focus-visible { outline: 2px solid #2a72c9; outline-offset: -3px; }
+```
+
+```html demo
 <div class="accordion">
   <h2>
     <button type="button" class="accordion-btn" aria-expanded="false" aria-controls="acc-1">
@@ -126,7 +134,7 @@ grid 방식의 지원 범위는 Chrome·Edge 107, Firefox 66, Safari 16부터다
 </div>
 ```
 
-```css
+```css demo
 .toggle-content {
   display: grid;
   grid-template-rows: 0fr;
@@ -153,7 +161,7 @@ grid 방식의 지원 범위는 Chrome·Edge 107, Firefox 66, Safari 16부터다
 }
 ```
 
-```js
+```js demo
 document.querySelectorAll('.accordion-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     const expanded = btn.getAttribute('aria-expanded') === 'true';

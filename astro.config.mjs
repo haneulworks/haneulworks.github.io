@@ -4,6 +4,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 import remarkAlerts from './src/lib/remark-alerts.mjs';
+import remarkDemo from './src/lib/remark-demo.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -14,7 +15,7 @@ export default defineConfig({
 		'/blog': '/archives/',
 	},
 	markdown: {
-		remarkPlugins: [remarkAlerts],
+		remarkPlugins: [remarkAlerts, remarkDemo],
 		shikiConfig: {
 			// 라이트/다크 모드 각각의 코드 색상
 			themes: { light: 'github-light', dark: 'github-dark' },

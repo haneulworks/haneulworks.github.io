@@ -1,5 +1,5 @@
 ---
-title: 'footer와 겹치지 않는 TOP 버튼 만들기 (PC/모바일 대응)'
+title: 'footer와 겹치지 않는 TOP 버튼 구현'
 description: 'fixed TOP 버튼이 footer를 가리지 않게 위치를 보정하고, 스크롤 성능·접근성까지 챙긴 방법. JS 계산 없이 sticky로 푸는 방법도 함께.'
 pubDate: '2026-12-01'
 category: 'dev/javascript'
@@ -21,7 +21,20 @@ TOP 버튼을 `position: fixed`로 화면 오른쪽 아래에 고정해 두면, 
 
 버튼은 footer 안에 넣었다. `position: fixed`는 뷰포트 기준이라 DOM 위치와 상관없이 화면에 고정된다.
 
-```html
+```html demo hidden
+<header id="header" tabindex="-1">header — 아래로 스크롤해 보세요</header>
+<main class="content">본문 영역</main>
+```
+
+```css demo hidden
+body { margin: 0; }
+#header { padding: 16px; background: #eef1f5; font-weight: 700; }
+.content { height: 900px; padding: 16px; background: linear-gradient(#fff, #e9f0f8); }
+.footer { height: 160px; padding: 16px; background: #34363c; color: #fff; }
+.go-top { padding: 10px 14px; border: 0; border-radius: 8px; background: #2a72c9; color: #fff; font-weight: 700; cursor: pointer; }
+```
+
+```html demo
 <footer class="footer">
   ...
   <button type="button" class="go-top" aria-label="페이지 상단으로 이동">TOP</button>
@@ -32,7 +45,7 @@ TOP 버튼을 `position: fixed`로 화면 오른쪽 아래에 고정해 두면, 
 
 ## CSS
 
-```css
+```css demo
 .go-top {
   position: fixed;
   right: 2rem;
@@ -53,7 +66,7 @@ TOP 버튼을 `position: fixed`로 화면 오른쪽 아래에 고정해 두면, 
 
 핵심은 **화면 하단 위치(`scrollTop + 창 높이`)가 footer 시작 위치를 넘어선 만큼 `bottom` 값을 올려주는 것**이다.
 
-```js
+```js demo lib=jquery height=360
 $(function () {
   const $win = $(window);
   const $goTop = $('.go-top');
