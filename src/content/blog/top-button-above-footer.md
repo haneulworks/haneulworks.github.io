@@ -22,16 +22,47 @@ TOP 버튼을 `position: fixed`로 화면 오른쪽 아래에 고정해 두면, 
 버튼은 footer 안에 넣었다. `position: fixed`는 뷰포트 기준이라 DOM 위치와 상관없이 화면에 고정된다.
 
 ```html demo hidden
-<header id="header" tabindex="-1">header — 아래로 스크롤해 보세요</header>
-<main class="content">본문 영역</main>
+<header id="header" tabindex="-1">
+  <strong class="logo">haneulworks</strong>
+  <span class="hint">아래로 스크롤해 보세요 ↓</span>
+</header>
+<main class="content">
+  <div class="card"></div><div class="card"></div><div class="card"></div>
+  <div class="card"></div><div class="card"></div><div class="card"></div>
+</main>
 ```
 
 ```css demo hidden
-body { margin: 0; }
-#header { padding: 16px; background: #eef1f5; font-weight: 700; }
-.content { height: 900px; padding: 16px; background: linear-gradient(#fff, #e9f0f8); }
-.footer { height: 160px; padding: 16px; background: #34363c; color: #fff; }
-.go-top { padding: 10px 14px; border: 0; border-radius: 8px; background: #2a72c9; color: #fff; font-weight: 700; cursor: pointer; }
+body { margin: 0; background: #f6f7f9; }
+#header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; height: 56px;
+  background: #fff; border-bottom: 1px solid #e7eaee;
+}
+#header:focus { outline: none; }
+.logo { font-size: 17px; letter-spacing: -0.02em; color: #1f2328; }
+.hint { font-size: 13px; color: #6b7280; }
+.content { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); align-content: start; gap: 16px; min-height: 800px; padding: 24px; }
+.card { height: 140px; border-radius: 12px; background: #fff; box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06); }
+.footer { height: 140px; padding: 28px 24px; background: #1f2328; color: #9da3ab; font-size: 0; /* 마크업의 ... 숨김 */ }
+.footer::before { content: "© 2026 haneulworks  ·  회사소개  ·  이용약관  ·  개인정보처리방침"; font-size: 13px; white-space: pre; }
+.go-top {
+  width: 52px; height: 52px; padding: 0;
+  border: 1px solid #e7eaee; border-radius: 50%;
+  background: #fff; color: #1f2328;
+  font: 700 10px/1 sans-serif; letter-spacing: 0.08em;
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.14);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.go-top::before {
+  content: ''; display: block;
+  width: 8px; height: 8px; margin: 3px auto 5px;
+  border-top: 2px solid currentColor; border-left: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.go-top:hover { background: #1f2328; color: #fff; transform: translateY(-2px); }
+.go-top:focus-visible { outline: 2px solid #2a72c9; outline-offset: 3px; }
 ```
 
 ```html demo
