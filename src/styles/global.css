@@ -1018,6 +1018,244 @@ pre > code {
 	color: #ff8a80; /* 다크 코드 배경 대비 7.7:1 */
 }
 
+/* 텍스트 그라데이션 만들기 도구 (src/scripts/gradient-tool.ts) */
+.gradient-tool {
+	margin: 0 0 1.5em;
+	overflow: hidden;
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	background: var(--card-bg);
+}
+.gt-stage {
+	display: grid;
+	place-items: center;
+	min-height: 200px;
+	padding: 2rem 1.5rem;
+	background: #fff; /* 색 대비를 흰 배경 기준으로 보기 위해 고정 */
+	border-bottom: 1px solid var(--border);
+}
+.gt-text {
+	max-width: 100%;
+	background-clip: text;
+	-webkit-background-clip: text;
+	color: transparent;
+	font-weight: 800;
+	line-height: 1.25;
+	letter-spacing: -0.03em;
+	text-align: center;
+	word-break: keep-all;
+}
+.gt-panel {
+	display: grid;
+	gap: 1.1rem;
+	padding: 1.2rem 1.25rem 1.3rem;
+}
+.gt-label {
+	display: block;
+	margin-bottom: 0.45rem;
+	font-size: 0.75rem;
+	font-weight: 700;
+	color: var(--text-muted);
+}
+.gt-label output {
+	margin-left: 0.25rem;
+	color: var(--heading);
+	font-variant-numeric: tabular-nums;
+}
+.gt-presets {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+.gt-preset {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.35rem 0.75rem 0.35rem 0.4rem;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	background: var(--bg);
+	font-size: 0.8rem;
+	color: var(--text);
+	cursor: pointer;
+}
+.gt-preset:hover {
+	border-color: var(--text-muted);
+}
+.gt-preset[aria-pressed='true'] {
+	border-color: var(--heading);
+	box-shadow: 0 0 0 1px var(--heading);
+	color: var(--heading);
+	font-weight: 600;
+}
+.gt-swatch {
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: linear-gradient(135deg, var(--a), var(--b));
+}
+.gt-colors {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: start;
+	gap: 0.75rem;
+}
+.gt-color-field {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.35rem;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	background: var(--bg);
+}
+.gt-picker {
+	flex: none;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	cursor: pointer;
+}
+.gt-picker::-webkit-color-swatch-wrapper {
+	padding: 0;
+}
+.gt-picker::-webkit-color-swatch {
+	border: 0;
+	border-radius: 8px;
+}
+.gt-picker::-moz-color-swatch {
+	border: 0;
+	border-radius: 8px;
+}
+.gt-hex,
+.gt-text-input {
+	width: 100%;
+	min-width: 0;
+	padding: 0.4rem 0.5rem;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--heading);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.9rem;
+	text-transform: lowercase;
+}
+.gt-hex[aria-invalid='true'] {
+	color: #b42318;
+}
+.gt-text-input {
+	border: 1px solid var(--border);
+	background: var(--bg);
+	font-family: inherit;
+	text-transform: none;
+}
+.gt-contrast {
+	display: block;
+	margin-top: 0.4rem;
+	font-size: 0.75rem;
+	color: #1a7f45; /* 흰 카드 배경 대비 5.04:1 (다크 #6fd39a 8.76:1) */
+}
+.gt-contrast.is-fail {
+	color: #b42318;
+}
+[data-theme='dark'] .gt-contrast {
+	color: #6fd39a;
+}
+[data-theme='dark'] .gt-contrast.is-fail,
+[data-theme='dark'] .gt-hex[aria-invalid='true'] {
+	color: #ff8a80;
+}
+.gt-swap {
+	align-self: center;
+	margin-top: 0.9rem;
+	width: 36px;
+	height: 36px;
+	border: 1px solid var(--border);
+	border-radius: 50%;
+	background: var(--bg);
+	color: var(--text);
+	font-size: 1rem;
+	cursor: pointer;
+}
+.gt-swap:hover {
+	border-color: var(--text-muted);
+}
+.gt-sliders {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1.4fr;
+	gap: 1rem;
+	align-items: end;
+}
+.gt-slider input[type='range'] {
+	width: 100%;
+	accent-color: var(--heading);
+}
+.gt-code {
+	border-top: 1px solid var(--border);
+	background: var(--code-bg);
+}
+.gt-code-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 38px;
+	padding: 0 0.6rem 0 1rem;
+	background: var(--code-header);
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: var(--text);
+}
+.gt-copy {
+	padding: 0.25rem 0.55rem;
+	border: 0;
+	border-radius: 6px;
+	background: var(--heading);
+	color: var(--bg);
+	font-size: 0.75rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+.gt-code pre {
+	margin: 0;
+	padding: 1rem 1.2rem;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	font-size: 0.85rem;
+	line-height: 1.65;
+}
+.gradient-tool .gt-note { /* .prose p 보다 우선 */
+	margin: 0;
+	padding: 0.7rem 1.2rem 0.85rem;
+	border-top: 1px solid var(--border);
+	font-size: 0.78rem;
+	line-height: 1.55;
+	color: var(--text-muted);
+}
+.gradient-tool :is(button, input):focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+@media (max-width: 640px) {
+	.gt-colors {
+		grid-template-columns: 1fr;
+	}
+	.gt-swap {
+		justify-self: center;
+		margin: 0;
+		transform: rotate(90deg);
+	}
+	.gt-sliders {
+		grid-template-columns: 1fr 1fr;
+	}
+	.gt-text-field {
+		grid-column: 1 / -1;
+	}
+}
+
 /* 표 */
 table {
 	width: 100%;

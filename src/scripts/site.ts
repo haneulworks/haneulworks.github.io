@@ -229,6 +229,10 @@ export function initSite() {
 	initSearch();
 	initCodeBlocks();
 	initDemos();
+	// 그라데이션 만들기 도구: 쓰는 글에서만 따로 불러온다
+	if (document.querySelector('.prose .gradient-tool')) {
+		import('./gradient-tool').then((m) => m.initGradientTools());
+	}
 	initToc();
 	initBackToTop();
 }
