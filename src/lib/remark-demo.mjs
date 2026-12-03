@@ -1,5 +1,5 @@
 // 코드 미리보기: 코드 블록 언어 뒤에 demo 를 붙이면, 그 코드들을 합쳐 실행한 결과 창이
-// 글 맨 끝(또는 <!-- demo --> 자리)에 "미리보기" 소제목과 함께 한 번만 붙습니다. (글 하나에 미리보기 하나)
+// 글 맨 끝(또는 <!-- demo --> 자리)에 "직접 해보기" 소제목과 함께 한 번만 붙습니다. (글 하나에 미리보기 하나)
 // 결과 창에서 "코드 수정"을 누르면 직접 고쳐 보며 바로 확인할 수 있습니다.
 //
 //   ```html demo          → 미리보기에 들어가는 코드 (html·css·js 끼리 합쳐서 실행)
@@ -66,7 +66,7 @@ export default function remarkDemo() {
 		};
 
 		const nodes = [
-			{ type: 'heading', depth: 2, children: [{ type: 'text', value: '미리보기' }] },
+			{ type: 'heading', depth: 2, children: [{ type: 'text', value: '직접 해보기' }] },
 			{ type: 'html', value: `<div class="demo" data-demo="${escapeAttr(JSON.stringify(data))}"></div>` },
 		];
 		// 본문에 <!-- demo --> 가 있으면 그 자리에, 없으면 글 맨 끝에
