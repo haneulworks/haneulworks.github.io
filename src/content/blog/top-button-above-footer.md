@@ -1,7 +1,7 @@
 ---
 title: 'footer와 겹치지 않는 TOP 버튼 구현'
 description: 'fixed TOP 버튼이 footer를 가리지 않게 위치를 보정하고, 스크롤 성능·접근성까지 챙긴 방법. JS 계산 없이 sticky로 푸는 방법도 함께.'
-pubDate: '2026-12-01'
+pubDate: '2026-12-01T12:00:00+09:00' # 같은 날 올린 '블로그를 시작합니다'보다 뒤에 오도록 시각 지정
 category: 'dev/javascript'
 level: 'intermediate'
 tags: ['jQuery', 'CSS', 'position', '접근성']
