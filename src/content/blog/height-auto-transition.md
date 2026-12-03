@@ -111,12 +111,37 @@ grid 방식의 지원 범위는 Chrome·Edge 107, Firefox 66, Safari 16부터다
 
 원래 코드는 `:hover`로 열리는데, 이러면 키보드로는 열 수 없고 모바일에서도 동작이 애매하다. 실제 아코디언으로 쓸 거라면 버튼으로 열고 닫게 바꾸는 게 낫다.
 
+```html demo hidden
+<p class="demo-guide">버튼을 눌러 열고 닫아 보세요</p>
+```
+
 ```css demo hidden
-body { margin: 24px; }
-.accordion { max-width: 420px; overflow: hidden; border: 1px solid #d0d7de; border-radius: 8px; }
+body { box-sizing: border-box; min-height: 280px; margin: 0; padding: 32px 24px 40px; background: #f6f7f9; } /* 펼친 높이까지 미리 확보 → 여닫을 때 결과 창 높이가 안 바뀜 */
+.demo-guide { max-width: 440px; margin: 0 auto 12px; font-size: 13px; color: #6b7280; }
+.accordion {
+  max-width: 440px; margin: 0 auto; overflow: hidden;
+  border: 1px solid #e7eaee; border-radius: 14px;
+  background: #fff; box-shadow: 0 4px 16px rgba(16, 24, 40, 0.06);
+}
 .accordion h2 { margin: 0; font-size: 16px; }
-.accordion-btn { width: 100%; padding: 14px 20px; border: 0; background: #f6f8fa; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
-.accordion-btn:focus-visible { outline: 2px solid #2a72c9; outline-offset: -3px; }
+.accordion-btn {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; padding: 18px 22px;
+  border: 0; background: #fff; color: #1f2328;
+  font: inherit; font-weight: 700; text-align: left; cursor: pointer;
+  transition: background 0.2s;
+}
+.accordion-btn:hover { background: #f8fafc; }
+.accordion-btn:focus-visible { outline: 2px solid #2a72c9; outline-offset: -3px; border-radius: 14px; }
+.accordion-btn::after {
+  content: ''; flex: none; width: 8px; height: 8px; margin: -4px 4px 0 16px;
+  border-right: 2px solid #6b7280; border-bottom: 2px solid #6b7280;
+  transform: rotate(45deg); transition: transform 0.25s, margin 0.25s;
+}
+.accordion-btn[aria-expanded='true']::after { margin-top: 4px; transform: rotate(-135deg); border-color: #2a72c9; }
+.accordion-btn[aria-expanded='true'] { color: #2a72c9; }
+.toggle-content .inner-box { border-top: 1px solid #eef0f3; color: #4b5563; font-size: 15px; line-height: 1.7; }
+@media (prefers-reduced-motion: reduce) { .accordion-btn::after { transition: none; } }
 ```
 
 ```html demo
