@@ -93,7 +93,7 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 			</details>
 		)}
 
-		<div class="prose">
+		<div class={category === 'weekly' ? 'prose prose-weekly' : 'prose'}>
 			<Content />
 		</div>
 
