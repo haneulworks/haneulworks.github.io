@@ -1123,7 +1123,7 @@ pre > code {
 }
 
 /* 텍스트 그라데이션 만들기 도구 (src/scripts/gradient-tool.ts) */
-.gradient-tool {
+:is(.gradient-tool, .icon-mask-tool) {
 	margin: 0 0 1.5em;
 	overflow: hidden;
 	border: 1px solid var(--border);
@@ -1331,7 +1331,7 @@ pre > code {
 	font-size: 0.85rem;
 	line-height: 1.65;
 }
-.gradient-tool .gt-note { /* .prose p 보다 우선 */
+:is(.gradient-tool, .icon-mask-tool) .gt-note { /* .prose p 보다 우선 */
 	margin: 0;
 	padding: 0.7rem 1.2rem 0.85rem;
 	border-top: 1px solid var(--border);
@@ -1339,7 +1339,7 @@ pre > code {
 	line-height: 1.55;
 	color: var(--text-muted);
 }
-.gradient-tool :is(button, input):focus-visible {
+:is(.gradient-tool, .icon-mask-tool) :is(button, input):focus-visible {
 	outline: 2px solid var(--accent);
 	outline-offset: 2px;
 }
@@ -1357,6 +1357,126 @@ pre > code {
 	}
 	.gt-text-field {
 		grid-column: 1 / -1;
+	}
+}
+
+/* SVG 아이콘 색 바꾸기 도구 (src/scripts/icon-mask-tool.ts) — 공통 레이아웃은 gt-* 사용 */
+.mt-stage {
+	grid-template-columns: auto auto;
+	justify-content: center;
+	align-items: center;
+	gap: 1.5rem 3rem;
+}
+.mt-demo {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1rem;
+}
+.mt-state {
+	display: grid;
+	justify-items: center;
+	gap: 0.5rem;
+}
+.mt-state small {
+	font-size: 0.72rem;
+	color: #6b7280; /* 흰 배경 고정 — 4.83:1 */
+}
+.mt-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.7rem 1.1rem;
+	border: 1px solid #e7eaee;
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+	font-size: 0.9rem;
+	font-weight: 600;
+	line-height: 1.2;
+	color: #1f2328;
+}
+.mt-btn.is-hover {
+	border-color: #d0d5dd;
+	background: #f9fafb;
+}
+.mt-icon {
+	display: inline-block;
+	flex: none;
+	width: var(--mt-size, 20px);
+	height: var(--mt-size, 20px);
+	background-color: var(--mt-color);
+	mask: var(--mask) center / contain no-repeat;
+}
+.mt-btn.is-hover .mt-icon {
+	background-color: var(--mt-hover);
+}
+.mt-set {
+	display: flex;
+	align-items: center;
+	gap: 0.9rem;
+	padding-left: 3rem;
+	border-left: 1px solid #e7eaee;
+}
+.mt-icon-btn .mt-icon {
+	width: 18px;
+	height: 18px;
+	background-color: currentColor;
+}
+.mt-colors {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.75rem;
+}
+.mt-hover-field {
+	padding-right: 0.7rem;
+}
+.mt-hover-swatch {
+	flex: none;
+	width: 36px;
+	height: 36px;
+	border-radius: 8px;
+	background: var(--mt-hover);
+}
+.mt-hover-field input {
+	flex: 1;
+	min-width: 0;
+	accent-color: var(--heading);
+}
+.mt-darken-val {
+	min-width: 2.6em;
+	font-size: 0.8rem;
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+	color: var(--heading);
+}
+.mt-hover-hex {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-weight: 600;
+}
+.mt-size {
+	display: block;
+	max-width: calc(50% - 0.375rem);
+}
+.mt-size input[type='range'] {
+	width: 100%;
+	accent-color: var(--heading);
+}
+@media (max-width: 640px) {
+	.mt-stage {
+		grid-template-columns: 1fr;
+		justify-items: center;
+	}
+	.mt-set {
+		padding: 1.25rem 0 0;
+		border-top: 1px solid #e7eaee;
+		border-left: 0;
+	}
+	.mt-colors {
+		grid-template-columns: 1fr;
+	}
+	.mt-size {
+		max-width: none;
 	}
 }
 

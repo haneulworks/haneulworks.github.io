@@ -233,6 +233,9 @@ export function initSite() {
 	if (document.querySelector('.prose .gradient-tool')) {
 		import('./gradient-tool').then((m) => m.initGradientTools());
 	}
+	if (document.querySelector('.prose .icon-mask-tool')) {
+		import('./icon-mask-tool').then((m) => m.initIconMaskTools());
+	}
 	initToc();
 	initBackToTop();
 }
