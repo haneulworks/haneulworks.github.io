@@ -3,7 +3,7 @@ title: '동적 요소 이벤트 위임 구현'
 description: '나중에 추가되는 버튼에도 이벤트가 걸리도록 부모에 한 번만 등록하는 이벤트 위임. jQuery on 코드를 바닐라 JS closest로 옮기고, 버블링하지 않는 이벤트와 stopPropagation 문제까지 직접 확인했다.'
 pubDate: '2026-12-07'
 category: 'dev/javascript'
-level: 'beginner'
+level: 'intermediate'
 tags: ['JavaScript', '이벤트 위임', '버블링', 'jQuery']
 draft: false
 ---
