@@ -4,7 +4,7 @@ description: '자식 상태로 부모를 바꾸는 :has()부터 :not·:is·:wher
 pubDate: '2026-12-08'
 category: 'dev/html-css'
 level: 'intermediate'
-tags: ['CSS', ':has', '선택자', '@container', 'if()']
+tags: ['CSS', '선택자', 'has', '미디어 쿼리', '컨테이너 쿼리']
 draft: false
 ---
 
