@@ -1807,3 +1807,126 @@ blockquote > :last-child {
 	font-size: 0.85rem;
 	color: var(--text-muted);
 }
+
+/* 다른 글로 이어지는 링크 카드 — 글 안에서 <a class="link-card"> 로 쓴다 */
+.prose .link-card {
+	position: relative;
+	display: grid;
+	gap: 0.25rem;
+	margin: 1.5rem 0;
+	padding: 1.1rem 3.25rem 1.1rem 1.25rem;
+	border: 1px solid var(--border);
+	border-radius: 14px;
+	background: var(--card-bg);
+	color: var(--text);
+	text-decoration: none;
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+.prose .link-card::after {
+	content: '→';
+	position: absolute;
+	top: 50%;
+	right: 1.25rem;
+	translate: 0 -50%;
+	color: var(--accent);
+	font-size: 1.15rem;
+	transition: translate 0.2s;
+}
+.prose .link-card:hover {
+	border-color: var(--accent);
+	box-shadow: var(--card-hover-shadow);
+}
+.prose .link-card:hover::after {
+	translate: 4px -50%;
+}
+.link-card-label {
+	font-size: 0.8rem;
+	color: var(--text-muted);
+}
+.link-card-title {
+	color: var(--heading);
+	font-size: 1.05rem;
+}
+.link-card-desc {
+	font-size: 0.9rem;
+	color: var(--text-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+	.prose .link-card,
+	.prose .link-card::after { transition: none; }
+}
+
+/* 코드 탭 — 미리보기 여러 개인 글(demo=이름)에서 HTML·CSS·JS 를 탭 하나로 묶는다 (site.ts initCodeTabs) */
+.code-tabs {
+	margin: 0 0 2.5em;
+	overflow: hidden;
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	background: var(--code-bg);
+}
+/* 바로 위 미리보기와 한 장의 카드처럼 붙인다 */
+.prose .demo:has(+ .code-tabs) {
+	margin-bottom: 0;
+	border-bottom-left-radius: 0;
+	border-bottom-right-radius: 0;
+}
+.prose .demo + .code-tabs {
+	border-top: 0;
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
+}
+.code-tabs-bar {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 0.5rem;
+	padding: 0.45rem 0.6rem 0 0.75rem;
+	border-bottom: 1px solid var(--border);
+	background: var(--code-header);
+}
+.code-tabs-bar .code-copy {
+	margin-bottom: 0.35rem;
+}
+.code-tabs-list {
+	display: flex;
+	gap: 0.25rem;
+}
+.code-tab {
+	margin-bottom: -1px;
+	padding: 0.4rem 0.9rem;
+	border: 1px solid transparent;
+	border-radius: 6px 6px 0 0;
+	background: none;
+	font-size: 0.78rem;
+	font-weight: 600;
+	color: var(--text-muted);
+	cursor: pointer;
+}
+.code-tab:hover {
+	color: var(--heading);
+}
+.code-tab[aria-selected='true'] {
+	border-color: var(--border);
+	border-bottom-color: var(--code-bg);
+	background: var(--code-bg);
+	color: var(--accent);
+}
+.code-tab:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: -2px;
+}
+.code-tabs .code-block {
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+}
+.code-tabs .code-block[hidden] {
+	display: none;
+}
+.code-tabs .code-header {
+	display: none;
+}
+.code-tabs pre {
+	max-height: 360px;
+	overflow: auto;
+}

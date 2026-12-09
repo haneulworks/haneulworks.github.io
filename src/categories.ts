@@ -21,6 +21,17 @@ export const CATEGORIES = [
 		],
 	},
 	{
+		slug: 'interaction',
+		name: '인터랙션',
+		description: '미리보기로 바로 보고 복사해 쓰는 인터랙션 모음',
+		subs: [
+			{ slug: 'button', name: '버튼' },
+			{ slug: 'menu', name: '메뉴·내비게이션' },
+			{ slug: 'effect', name: '스크롤·효과' },
+			{ slug: 'library', name: '라이브러리' },
+		],
+	},
+	{
 		slug: 'tools',
 		name: '도구',
 		description: '개발 환경 설정과 도구 사용법',

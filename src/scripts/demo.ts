@@ -14,8 +14,12 @@ interface DemoData {
 
 const LABEL: Record<Lang, string> = { html: 'HTML', css: 'CSS', js: 'JS' };
 
-const LIBS: Record<string, string> = {
-	jquery: 'https://code.jquery.com/jquery-3.7.1.min.js',
+// lib=이름 으로 불러오는 라이브러리 (여러 개는 lib=gsap,scrolltrigger 처럼 쉼표로)
+const LIBS: Record<string, string[]> = {
+	jquery: ['https://code.jquery.com/jquery-3.7.1.min.js'],
+	swiper: ['https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css', 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js'],
+	gsap: ['https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js'],
+	scrolltrigger: ['https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js', 'https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js'],
 };
 
 // 결과 창 기본 스타일 — 블로그 테마와 상관없이 흰 배경, 블로그와 같은 Pretendard 글꼴
@@ -36,16 +40,16 @@ if(window.ResizeObserver)new ResizeObserver(h).observe(document.documentElement)
 const safe = (code: string, tag: 'script' | 'style') => code.replace(new RegExp(`</${tag}`, 'gi'), `<\\/${tag}`);
 
 function buildDoc(d: DemoData, code: Record<Lang, string>) {
-	const libs = d.libs
-		.map((l) => LIBS[l])
-		.filter(Boolean)
-		.map((src) => `<script src="${src}"></script>`)
-		.join('');
+	const srcs = [...new Set(d.libs.flatMap((l) => LIBS[l.toLowerCase()] ?? []))];
+	// 라이브러리 CSS 는 데모 CSS 보다 먼저 (데모에서 덮어쓸 수 있게)
+	const libCss = srcs.filter((s) => s.endsWith('.css')).map((s) => `<link rel="stylesheet" href="${s}">`).join('');
+	const libs = srcs.filter((s) => !s.endsWith('.css')).map((s) => `<script src="${s}"></script>`).join('');
 	const script = (js: string) => (js.trim() ? `<script>${safe(js, 'script')}</script>` : '');
 	return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script>${BRIDGE}</script>
 <link rel="stylesheet" href="${FONT_CSS}">
 <style>${BASE_CSS}</style>
+${libCss}
 <style>${safe(d.hidden.css, 'style')}</style>
 <style>${safe(code.css, 'style')}</style>
 ${libs}</head><body>

@@ -179,6 +179,66 @@ function initCodeBlocks() {
 	});
 }
 
+// 미리보기 여러 개인 글(remark-demo 의 demo=이름): 묶인 코드 블록을 HTML·CSS·JS 탭 하나로
+let tabsUid = 0;
+function initCodeTabs() {
+	document.querySelectorAll<HTMLElement>('.prose .code-tabs').forEach((box) => {
+		if (box.querySelector('.code-tabs-bar')) return;
+		const blocks = [...box.querySelectorAll<HTMLElement>(':scope > .code-block')];
+		if (!blocks.length) return;
+		const id = `code-tabs-${++tabsUid}`;
+		const bar = document.createElement('div');
+		bar.className = 'code-tabs-bar';
+		bar.innerHTML = `<div class="code-tabs-list" role="tablist" aria-label="코드">${blocks
+			.map((b, i) => {
+				const label = b.querySelector('.lang')?.textContent ?? '';
+				return `<button type="button" role="tab" class="code-tab" id="${id}-tab-${i}" aria-controls="${id}-panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${label}</button>`;
+			})
+			.join('')}</div><button type="button" class="code-copy" aria-label="선택한 코드 복사">복사</button>`;
+		box.prepend(bar);
+
+		blocks.forEach((b, i) => {
+			b.id = `${id}-panel-${i}`;
+			b.setAttribute('role', 'tabpanel');
+			b.setAttribute('aria-labelledby', `${id}-tab-${i}`);
+			b.hidden = i !== 0;
+		});
+
+		const tabs = [...bar.querySelectorAll<HTMLButtonElement>('.code-tab')];
+		const select = (n: number) => {
+			tabs.forEach((t, i) => {
+				t.setAttribute('aria-selected', String(i === n));
+				t.tabIndex = i === n ? 0 : -1;
+				blocks[i].hidden = i !== n;
+			});
+		};
+		tabs.forEach((tab, i) => {
+			tab.addEventListener('click', () => select(i));
+			tab.addEventListener('keydown', (e) => {
+				const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+				if (!dir) return;
+				e.preventDefault();
+				const next = (i + dir + tabs.length) % tabs.length;
+				select(next);
+				tabs[next].focus();
+			});
+		});
+
+		const copy = bar.querySelector<HTMLButtonElement>('.code-copy')!;
+		copy.addEventListener('click', async () => {
+			const pre = blocks.find((b) => !b.hidden)?.querySelector('pre');
+			if (!pre) return;
+			await navigator.clipboard.writeText(pre.innerText.replace(/\n$/, ''));
+			copy.textContent = '복사됨';
+			copy.classList.add('copied');
+			setTimeout(() => {
+				copy.textContent = '복사';
+				copy.classList.remove('copied');
+			}, 1500);
+		});
+	});
+}
+
 function initToc() {
 	const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc] a')];
 	if (!links.length) return;
@@ -228,6 +288,7 @@ export function initSite() {
 	initSidebar();
 	initSearch();
 	initCodeBlocks();
+	initCodeTabs();
 	initDemos();
 	// 그라데이션 만들기 도구: 쓰는 글에서만 따로 불러온다
 	if (document.querySelector('.prose .gradient-tool')) {

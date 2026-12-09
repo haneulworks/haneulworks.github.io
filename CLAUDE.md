@@ -28,11 +28,12 @@
 |---|---|
 | 개발 | `dev/html-css`, `dev/javascript`, `dev/etc` |
 | 에이전트 노트 | `ai/tools`, `ai/prompts`, `ai/cases` |
+| 인터랙션 | `interaction/button`, `interaction/menu`, `interaction/effect`, `interaction/library` |
 | 도구 | `tools/editor`, `tools/git`, `tools/terminal` |
 | 치트시트 | `cheatsheet/shortcuts`, `cheatsheet/sites` |
 | 주간 이슈 | `weekly` |
 
-- 난이도 `level` (필수로 단다. 주간 이슈는 생략):
+- 난이도 `level` (필수로 단다. 주간 이슈·인터랙션은 생략 — 인터랙션은 배우는 글이 아니라 보고 복사해 가는 모음이라 등급을 달지 않는다):
   - `basic` 기본 — 용어·개념 정리, 처음 접해도 바로 따라할 수 있는 내용
   - `beginner` 초급 — 실무 1~2년차가 자주 쓰는 기본 구현
   - `intermediate` 중급 — 성능·접근성·구조까지 고려한 실무 구현
@@ -80,9 +81,10 @@
 - **미리보기**: 실행해 볼 수 있는 html·css·js 코드 블록에는 언어 뒤에 `demo`를 붙인다. `demo`가 붙은 코드는 모두 합쳐져서 **글 맨 끝 "## 직접 해보기"에 결과 창 하나**로 나오고, 독자가 "코드 수정"으로 직접 고쳐 볼 수 있다. (구현: `src/lib/remark-demo.mjs`, `src/scripts/demo.ts`)
   - ```` ```css demo ```` — 본문에도 보이고 미리보기에도 들어가는 코드
   - ```` ```html demo hidden ```` — 미리보기에만 쓰는 예시용 마크업·스타일 (본문에는 안 보임)
-  - ```` ```js demo lib=jquery ```` — jQuery 불러오기 / `height=360` — 결과 창 높이 고정 (스크롤이 필요한 예제)
+  - ```` ```js demo lib=jquery ```` — jQuery 불러오기 (`lib=swiper`, `lib=gsap`, `lib=scrolltrigger`도 된다. 여러 개는 쉼표로) / `height=360` — 결과 창 높이 고정 (스크롤이 필요한 예제)
   - 서로 겹치는 코드(원래 버전과 보완 버전의 같은 선택자 등)는 한쪽만 `demo`로 표시한다. 보통 최종 버전을 쓴다.
   - 미리보기 뒤에 다른 내용을 둘 때는 원하는 자리에 `<!-- demo -->`를 쓰면 미리보기가 그 자리에 들어간다.
+  - **미리보기 여러 개** (인터랙션 모음처럼): `demo=이름`을 붙이면 같은 이름끼리 따로 실행되고, 그 이름의 첫 코드 블록 자리에 결과 창이 들어간다. 그 아래 코드 블록은 HTML·CSS·JS 탭 하나로 묶인다. 이름 없는 `demo hidden`은 모든 미리보기에 공통으로 들어간다.
   - 글 전용 도구(예: 텍스트 그라데이션 글의 `<div class="gradient-tool"></div>`)는 `src/scripts/`에 따로 만들고, `site.ts`에서 그 요소가 있을 때만 불러온다.
   - 플러그인 파일을 고친 뒤 로컬 화면에 반영이 안 되면 `.astro/data-store.json`, `node_modules/.astro/data-store.json`을 지우고 개발 서버를 다시 켠다.
 - 알림 박스는 꼭 필요한 곳에만 쓴다:
@@ -98,6 +100,10 @@
 **에이전트 노트 › 프롬프트 모음**
 - 형식: 어떤 상황인가 → 추천 프롬프트(코드 블록) → 왜 이렇게 쓰는가 → 결과 확인 팁
 - 실제로 써 본 프롬프트 위주. 막연한 "좋은 프롬프트 10가지" 식은 쓰지 않는다.
+
+**인터랙션** (`interaction/*`)
+- 난이도(`level`)는 달지 않는다. 설명은 한두 문장만. 항목마다 `## 이름` → 미리보기 → HTML·CSS·JS(탭) 순서로, 복사해서 바로 쓸 수 있게 항목마다 코드를 완결해서 쓴다.
+- 원리 설명이 필요한 내용은 `dev/*` 글로 따로 쓰고 서로 링크 카드(`<a class="link-card">`)로 잇는다.
 
 **주간 이슈** (`weekly`)
 - 일요일 저녁 기준, 그 주 월~일에 가장 화제가 된 이슈를 아래 순서로 쓴다.
