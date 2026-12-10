@@ -8,9 +8,9 @@ tags: ['CSS', 'grid', 'transition', '아코디언', '접근성']
 draft: false
 ---
 
-아코디언이나 더보기 영역을 만들 때 `height: 0`에서 `height: auto`로 transition을 걸면 애니메이션 없이 툭 열린다. `auto`는 숫자가 아니라서 브라우저가 중간값을 계산하지 못하기 때문이다.
+아코디언이나 더보기 영역을 만들 때 `height: 0`에서 `height: auto`로 `transition`을 걸면 애니메이션 없이 툭 열린다. `auto`는 숫자가 아니라서 브라우저가 중간값을 계산하지 못하기 때문이다.
 
-그래서 보통 `max-height`에 큰 값을 넣거나 JS로 `scrollHeight`를 재서 넣는데, 둘 다 번거롭다. grid를 쓰면 CSS만으로 된다.
+그래서 보통 `max-height`에 큰 값을 넣거나 JS로 `scrollHeight`를 재서 넣는데, 둘 다 번거롭다. `grid`를 쓰면 CSS만으로 된다.
 
 ## 코드
 
@@ -45,7 +45,7 @@ draft: false
 `height`는 `auto`라서 애니메이션이 안 되지만, `grid-template-rows`의 `fr` 값은 숫자라서 `0fr`에서 `1fr`로 중간값이 계산된다.
 
 - `0fr`: 행이 내용 높이의 0만큼 → 접힘
-- `1fr`: 행이 남는 공간을 다 차지 → 컨테이너 높이가 auto라 결국 내용 높이만큼 펼쳐짐
+- `1fr`: 행이 남는 공간을 다 차지 → 컨테이너 높이가 `auto`라 결국 내용 높이만큼 펼쳐짐
 
 `.inner`의 `overflow: hidden`이 꼭 있어야 한다. 없으면 grid 아이템의 최소 높이가 내용 높이로 잡혀서 `0fr`이어도 접히지 않는다.
 
@@ -58,17 +58,17 @@ draft: false
 | `max-height: 0 → 큰 값` | 오래된 브라우저까지 맞춰야 할 때 | 어디서나 동작 | 실제 높이와 최댓값 차이만큼 속도가 어긋남. 닫을 때 한참 멈췄다가 줄어든다 |
 | JS로 `scrollHeight` 계산 | 열고 닫는 시점에 다른 동작도 같이 해야 할 때 | 정확한 높이로 애니메이션 | 코드가 늘고, 내용이 바뀌면 다시 계산해야 함 |
 | `grid-template-rows: 0fr → 1fr` | 대부분의 경우 | CSS만으로 정확한 높이, 내용 변화에도 대응 | 감싸는 요소가 하나 더 필요 |
-| `interpolate-size: allow-keywords` | Chrome 전용 화면, 점진적 개선용 | `height: auto`에 바로 transition | Firefox·Safari 정식 버전 미지원 |
+| `interpolate-size: allow-keywords` | Chrome 전용 화면, 점진적 개선용 | `height: auto`에 바로 `transition` | Firefox·Safari 정식 버전 미지원 |
 
-`max-height` 방식은 테스트해 보니 차이가 컸다. 내용이 96px인데 `max-height: 1000px`, 1초 linear로 걸었더니, 닫을 때 0.9초 넘게 아무 변화가 없다가 마지막에 갑자기 접혔다. 1000px에서 96px까지 줄어드는 동안은 눈에 보이는 높이가 그대로라서 그렇다.
+`max-height` 방식은 테스트해 보니 차이가 컸다. 내용이 96px인데 `max-height: 1000px`, 1초 `linear`로 걸었더니, 닫을 때 0.9초 넘게 아무 변화가 없다가 마지막에 갑자기 접혔다. 1000px에서 96px까지 줄어드는 동안은 눈에 보이는 높이가 그대로라서 그렇다.
 
 grid 방식의 지원 범위는 Chrome·Edge 107, Firefox 66, Safari 16부터다(caniuse 기준). 지금 쓰기에는 문제없다.
 
 ## 주의할 점
 
-### inner에 padding을 주면 다 안 접힌다
+### `.inner`에 `padding`을 주면 다 안 접힌다
 
-`.inner`에 바로 `padding: 20px`을 줬더니 접힌 상태에서도 높이가 40px 남았다. padding은 `0fr`이어도 줄어들지 않는다.
+`.inner`에 바로 `padding: 20px`을 줬더니 접힌 상태에서도 높이가 40px 남았다. `padding`은 `0fr`이어도 줄어들지 않는다.
 
 여백은 `.inner` 안쪽 요소에 준다.
 
@@ -90,7 +90,7 @@ grid 방식의 지원 범위는 Chrome·Edge 107, Firefox 66, Safari 16부터다
 
 높이만 0이지 요소는 그대로 있어서, 접힌 내용 안에 링크나 버튼이 있으면 Tab 키로 포커스가 들어간다. 키보드 사용자는 안 보이는 곳에 포커스가 가 있게 된다.
 
-`visibility`를 같이 바꾸면 된다. `visibility`는 transition을 걸면 닫힐 때 애니메이션이 끝날 때까지 `visible`로 있다가 마지막에 `hidden`으로 바뀌어서, 접히는 모습은 그대로 보인다.
+`visibility`를 같이 바꾸면 된다. `visibility`는 `transition`을 걸면 닫힐 때 애니메이션이 끝날 때까지 `visible`로 있다가 마지막에 `hidden`으로 바뀌어서, 접히는 모습은 그대로 보인다.
 
 ```css
 .toggle-content {

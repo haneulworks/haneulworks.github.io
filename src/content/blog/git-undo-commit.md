@@ -94,7 +94,7 @@ c7f4cca 메인 배너 수정
 
 "공지 팝업 추가"는 기록에 그대로 있고, 그 변경을 거꾸로 적용한 커밋이 위에 하나 더 생긴다. 기록을 지우지 않으니 평소처럼 `git push`하면 되고, 동료 쪽에서도 pull만 받으면 된다.
 
-merge 커밋을 되돌릴 때는 `-m 1`을 붙인다. 붙이지 않으면 `is a merge but no -m option was given` 오류가 나면서 실행되지 않는다. `1`은 merge를 받은 쪽(보통 main)을 기준으로 남기고, 합쳐 들어온 브랜치의 변경만 되돌린다는 뜻이다.
+merge 커밋을 되돌릴 때는 `-m 1`을 붙인다. 붙이지 않으면 `is a merge but no -m option was given` 오류가 나면서 실행되지 않는다. `1`은 merge를 받은 쪽(보통 `main`)을 기준으로 남기고, 합쳐 들어온 브랜치의 변경만 되돌린다는 뜻이다.
 
 ```bash
 git revert -m 1 머지커밋해시
@@ -111,13 +111,13 @@ git push --force-with-lease
 `--force`보다 `--force-with-lease`가 안전하다. 내가 모르는 사이에 누가 push한 커밋이 있으면 거부하기 때문이다. 동료가 먼저 커밋을 올려 둔 상태로 실행해 봤더니 `rejected (stale info)`로 막혔다.
 
 > [!WARNING]
-> `git fetch`를 먼저 하면 이 보호가 사라진다. 동료 커밋을 "이미 알고 있는" 상태가 되기 때문이다. 테스트에서 `fetch` 뒤에 `--force-with-lease`를 실행했더니 동료 커밋이 원격에서 지워졌다. 여럿이 같이 쓰는 브랜치(main, develop)에서는 강제 push 대신 `revert`를 쓴다.
+> `git fetch`를 먼저 하면 이 보호가 사라진다. 동료 커밋을 "이미 알고 있는" 상태가 되기 때문이다. 테스트에서 `fetch` 뒤에 `--force-with-lease`를 실행했더니 동료 커밋이 원격에서 지워졌다. 여럿이 같이 쓰는 브랜치(`main`, `develop`)에서는 강제 push 대신 `revert`를 쓴다.
 
 ## 상황 5. `reset --hard`로 작업을 날렸다
 
 "FAQ 페이지 퍼블리싱"까지 커밋해 두고, 다른 걸 정리한다며 `git reset --hard HEAD~1`을 했다. `faq.html`이 사라졌다.
 
-다행히 커밋해 둔 작업이라면 되살릴 수 있다. `reflog`에 HEAD가 움직인 기록이 남아 있다.
+다행히 커밋해 둔 작업이라면 되살릴 수 있다. `reflog`에 `HEAD`가 움직인 기록이 남아 있다.
 
 ```bash
 git reflog
@@ -129,7 +129,7 @@ c64f85f HEAD@{1}: commit: FAQ 페이지 퍼블리싱
 def9775 HEAD@{2}: revert: Revert "공지 팝업 추가"
 ```
 
-`HEAD@{1}`이 reset 바로 전, FAQ 커밋을 했던 시점이다. 그리로 돌아가면 `faq.html`도 다시 생긴다.
+`HEAD@{1}`이 `reset` 바로 전, FAQ 커밋을 했던 시점이다. 그리로 돌아가면 `faq.html`도 다시 생긴다.
 
 ```bash
 git reset --hard 'HEAD@{1}'
