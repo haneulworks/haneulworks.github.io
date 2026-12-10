@@ -158,6 +158,26 @@ function initCodeBlocks() {
 	document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {
 		if (pre.parentElement?.classList.contains('code-block')) return;
 		const lang = (pre.dataset.language ?? '').toLowerCase();
+
+		// ```text 는 명령 실행 결과 — 복사 줄 없이 결과 상자로, 커밋 해시로 시작하는 줄은 해시에 색을 넣는다
+		if (lang === 'text' || lang === 'plaintext') {
+			const box = document.createElement('div');
+			box.className = 'code-output';
+			pre.replaceWith(box);
+			box.appendChild(pre);
+			const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+			pre.querySelectorAll<HTMLElement>('.line').forEach((line) => {
+				const text = line.textContent ?? '';
+				const [, hash = '', body = text] = text.match(/^([0-9a-f]{7,40})(\s.*)$/) ?? [];
+				const [, main = body, note = ''] = body.match(/^(.*?)(\s+← .*)?$/s) ?? [];
+				const html =
+					(hash ? `<span class="out-hash">${hash}</span>` : '') +
+					esc(main).replace(/HEAD@\{\d+\}/g, '<span class="out-ref">$&</span>') +
+					(note ? `<span class="out-note">${esc(note)}</span>` : '');
+				line.innerHTML = html;
+			});
+			return;
+		}
 		const block = document.createElement('div');
 		block.className = 'code-block';
 		block.innerHTML = `<div class="code-header"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lang">${

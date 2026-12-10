@@ -1930,3 +1930,36 @@ blockquote > :last-child {
 	max-height: 360px;
 	overflow: auto;
 }
+
+/* 실행 결과 (```text) — 복사 줄 없는 결과 상자. 커밋 해시·HEAD@{n} 강조 (site.ts initCodeBlocks) */
+.code-output {
+	margin: 0 0 1.5em;
+	border: 1px solid var(--border);
+	border-left: 3px solid var(--text-muted);
+	border-radius: 0 10px 10px 0;
+	background: var(--code-bg);
+}
+.code-output pre.astro-code {
+	margin: 0;
+	padding: 0.85rem 1.1rem;
+	background: transparent !important;
+	font-size: 0.85rem;
+	line-height: 1.75;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.code-output .out-hash,
+[data-theme='dark'] .code-output .out-hash {
+	color: var(--accent) !important;
+	font-weight: 600;
+	margin-right: 0.15em;
+}
+.code-output .out-ref,
+[data-theme='dark'] .code-output .out-ref {
+	color: var(--heading) !important;
+	font-weight: 600;
+}
+.code-output .out-note,
+[data-theme='dark'] .code-output .out-note {
+	color: var(--text-muted) !important;
+}
