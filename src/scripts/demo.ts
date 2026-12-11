@@ -17,7 +17,7 @@ const LABEL: Record<Lang, string> = { html: 'HTML', css: 'CSS', js: 'JS' };
 // lib=이름 으로 불러오는 라이브러리 (여러 개는 lib=gsap,scrolltrigger 처럼 쉼표로)
 const LIBS: Record<string, string[]> = {
 	jquery: ['https://code.jquery.com/jquery-3.7.1.min.js'],
-	swiper: ['https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css', 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js'],
+	swiper: ['https://cdn.jsdelivr.net/npm/swiper@14/swiper-bundle.min.css', 'https://cdn.jsdelivr.net/npm/swiper@14/swiper-bundle.min.js'],
 	gsap: ['https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js'],
 	scrolltrigger: ['https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js', 'https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js'],
 };
