@@ -1963,3 +1963,25 @@ blockquote > :last-child {
 [data-theme='dark'] .code-output .out-note {
 	color: var(--text-muted) !important;
 }
+
+/* 키보드 단축키 — <kbd>Ctrl</kbd> + <kbd>C</kbd> */
+.prose kbd {
+	display: inline-block;
+	min-width: 1.7em;
+	padding: 0.15em 0.45em;
+	border: 1px solid color-mix(in srgb, var(--text-muted) 45%, transparent);
+	border-bottom-width: 2px;
+	border-radius: 5px;
+	background: var(--card-bg);
+	color: var(--heading);
+	font-family: inherit;
+	font-size: 0.82em;
+	font-weight: 600;
+	line-height: 1.4;
+	text-align: center;
+	white-space: nowrap;
+}
+/* 차례로 누르는 키 묶음은 줄이 나뉘지 않게 */
+.prose .keys {
+	white-space: nowrap;
+}
