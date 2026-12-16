@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" width="720" height="560" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" text-anchor="middle">
+  <rect width="720" height="560" rx="16" fill="#f6f7f9"/>
+  <g fill="#1f2937" font-weight="700" font-size="28">
+    <text x="190" y="54">메모리</text>
+    <text x="530" y="54">대화 내용</text>
+  </g>
+  <g fill="#fff" stroke="#cbd2dc" stroke-width="2">
+    <rect x="30" y="80" width="320" height="110" rx="12"/>
+    <rect x="30" y="250" width="320" height="110" rx="12"/>
+    <rect x="370" y="250" width="320" height="110" rx="12"/>
+  </g>
+  <g fill="#fff" stroke="#cbd2dc" stroke-width="2">
+    <rect x="30" y="420" width="320" height="110" rx="12"/>
+    <rect x="370" y="420" width="320" height="110" rx="12"/>
+  </g>
+  <g fill="#fff3ec" stroke="#b4532a" stroke-width="3">
+    <rect x="370" y="80" width="320" height="110" rx="12"/>
+  </g>
+  <g fill="none" stroke="#6b7280" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M190 202v34m-10-10 10 10 10-10M530 202v34m-10-10 10 10 10-10M190 372v34m-10-10 10 10 10-10M530 372v34m-10-10 10 10 10-10"/>
+  </g>
+  <g fill="#4b5563" font-size="22">
+    <text x="190" y="122">ChatGPT</text><text x="530" y="122" fill="#8f3d1b" font-weight="700">ChatGPT · 오늘 한 것</text>
+    <text x="190" y="292">복사</text><text x="530" y="292">최대 7일 뒤</text>
+  </g>
+  <g fill="#4b5563" font-size="22">
+    <text x="190" y="462">Claude</text><text x="530" y="462">Claude</text>
+  </g>
+  <g fill="#111827" font-size="26" font-weight="700">
+    <text x="190" y="160">프롬프트로 꺼내기</text><text x="530" y="160">데이터 내보내기</text>
+    <text x="190" y="330">결과 텍스트</text><text x="530" y="330">ZIP 파일 보관</text>
+    <text x="190" y="500">메모리로 가져오기</text><text x="530" y="500">골라서 프로젝트에</text>
+  </g>
+</svg>
