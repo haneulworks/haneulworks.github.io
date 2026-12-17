@@ -15,7 +15,9 @@
 4. git 작성자는 이 저장소에만 아래로 설정되어 있어야 한다. 없으면 설정한다.
    - `git config user.name haneulworks`
    - `git config user.email 155050258+haneulworks@users.noreply.github.com`
-5. 줄바꿈은 LF (`.gitattributes`로 고정). 커밋 메시지는 한국어로 짧게.
+5. 줄바꿈은 LF (`.gitattributes`로 고정). 커밋 메시지는 `종류: 설명` 형식(Conventional Commits)으로, 설명은 한국어로 짧게 쓴다.
+   - `blog:` 글 쓰기·수정 (`blog: 글 제목`) / `blog(weekly):` 주간 이슈 (`blog(weekly): 12월 3주차 주간 이슈`)
+   - `feat:` 블로그 기능·디자인 추가 / `fix:` 오류 수정 / `refactor:` 동작은 그대로, 코드 정리 / `docs:` CLAUDE.md 같은 작업 문서 / `chore:` 그 밖의 설정·패키지
 
 ## 2. 글 파일
 
