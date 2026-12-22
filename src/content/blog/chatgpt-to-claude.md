@@ -51,3 +51,11 @@ ChatGPT 설정을 열고 왼쪽 메뉴에서 **데이터 관리**를 누른다. 
 3. ChatGPT가 나에 대해 기억하는 내용은 Claude의 [메모리 가져오기](https://claude.com/import-memory)로 옮긴다.
 
 ChatGPT 구독은 이 작업이 다 끝난 뒤에 해지하려고 한다.
+
+메모리는 파일을 기다리지 않아도 돼서 먼저 옮겼다.
+
+<a class="link-card" href="/blog/chatgpt-memory-to-claude/">
+  <span class="link-card-label">에이전트 노트 › 실전 기록</span>
+  <strong class="link-card-title">ChatGPT에서 Claude로 메모리 옮기기</strong>
+  <span class="link-card-desc">Claude가 주는 프롬프트로 ChatGPT 메모리를 꺼내 붙여넣는 순서</span>
+</a>
