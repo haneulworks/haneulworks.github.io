@@ -182,6 +182,12 @@ input[type="radio"] {
 
 체크박스·라디오는 브라우저 기본값이 `box-sizing: border-box`라서 테두리가 굵어져도 바깥 크기는 `20×20` 그대로다. 측정해 보니 체크 전후 크기가 같았다. 앞에서 본 `span` 방식처럼 박스가 움찔하지 않는다.
 
+<a class="link-card" href="/blog/radio-button-styles/">
+  <span class="link-card-label">인터랙션 › 버튼</span>
+  <strong class="link-card-title">라디오 버튼 디자인 모음</strong>
+  <span class="link-card-desc">두꺼운 링, 알약 버튼, 세그먼트, 카드, 별점까지 복사해 쓰는 라디오 모음</span>
+</a>
+
 > [!INFO]
 > 테두리 색 `#767676`은 흰 배경과 대비가 4.5:1이다. 체크박스 테두리 같은 UI 요소는 3:1 이상이면 되는데, 연한 회색(`#ccc` 등)을 쓰면 이 기준에 못 미친다.
 
