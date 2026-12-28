@@ -178,6 +178,12 @@ input[type="radio"] {
 
 체크 표시는 가상 요소 대신 SVG 배경으로 넣었다. 요소 하나로 끝난다.
 
+<a class="link-card" href="/blog/checkbox-styles/">
+  <span class="link-card-label">인터랙션 › 버튼</span>
+  <strong class="link-card-title">체크박스 디자인 모음</strong>
+  <span class="link-card-desc">그려지는 체크, 토글 스위치, 태그 칩, 전체 선택까지 복사해 쓰는 체크박스 모음</span>
+</a>
+
 라디오는 가운데 점을 따로 그리지 않고 테두리만 굵게 만든다. 고르면 `2px`이던 테두리가 `6px`이 되면서 안쪽 흰 원이 작아진다. `transition`을 걸어 두면 링이 조여드는 움직임이 생긴다.
 
 체크박스·라디오는 브라우저 기본값이 `box-sizing: border-box`라서 테두리가 굵어져도 바깥 크기는 `20×20` 그대로다. 측정해 보니 체크 전후 크기가 같았다. 앞에서 본 `span` 방식처럼 박스가 움찔하지 않는다.
