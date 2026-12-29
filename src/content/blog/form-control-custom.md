@@ -234,6 +234,12 @@ input[type="radio"] {
 
 화살표 PNG도 SVG로 바꿨다. 화면 배율이 높아도 흐려지지 않고, 색을 바꿀 때 `stroke` 값만 고치면 된다. 셀렉트를 펼쳤을 때 나오는 옵션 목록은 이 방법으로 꾸밀 수 없다. 목록까지 시안대로 만들어야 하면 셀렉트 대신 버튼과 목록으로 직접 만든다.
 
+<a class="link-card" href="/blog/select-styles/">
+  <span class="link-card-label">인터랙션 › 버튼</span>
+  <strong class="link-card-title">커스텀 셀렉트 디자인 모음</strong>
+  <span class="link-card-desc">ul·li로 만든 커스텀 셀렉트, 여러 개 고르기, 검색 셀렉트, base-select까지 복사해 쓰는 셀렉트 모음</span>
+</a>
+
 ## 어떤 방법을 쓸까
 
 | 이럴 때 | 방법 |
