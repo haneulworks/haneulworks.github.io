@@ -1374,6 +1374,14 @@ Chrome·Edge 135부터 된다. 지원하지 않는 브라우저는 이 CSS를 �
 - 커스텀 셀렉트에는 글자를 눌러 그 글자로 시작하는 항목으로 바로 가는 기능을 넣지 않았다. 항목이 많으면 검색 셀렉트를 쓴다.
 - 크롬에서 마우스와 키보드로 확인했고, 파이어폭스 127에서 `base-select`가 기본 셀렉트로 나오는 것을 확인했다. 사파리는 확인하지 못했다.
 
+검색, 태그 입력, 서버에서 항목 불러오기까지 필요하면 직접 짜는 것보다 라이브러리가 빠르다.
+
+<a class="link-card" href="/blog/select-libraries/">
+  <span class="link-card-label">인터랙션 › 라이브러리</span>
+  <strong class="link-card-title">셀렉트 라이브러리 모음</strong>
+  <span class="link-card-desc">Select2, Tom Select, Choices.js로 같은 예제를 만들어 비교하고 한국어 문구·접근성까지 손본 모음</span>
+</a>
+
 ```css demo hidden
 html { background: #f6f7f9; }
 body {

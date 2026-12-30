@@ -20,6 +20,15 @@ const LIBS: Record<string, string[]> = {
 	swiper: ['https://cdn.jsdelivr.net/npm/swiper@14/swiper-bundle.min.css', 'https://cdn.jsdelivr.net/npm/swiper@14/swiper-bundle.min.js'],
 	gsap: ['https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js'],
 	scrolltrigger: ['https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js', 'https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js'],
+	// Select2 는 jQuery 플러그인이라 jQuery 를 먼저 불러온다
+	select2: [
+		'https://code.jquery.com/jquery-3.7.1.min.js',
+		'https://cdn.jsdelivr.net/npm/select2@4.2/dist/css/select2.min.css',
+		'https://cdn.jsdelivr.net/npm/select2@4.2/dist/js/select2.min.js',
+		'https://cdn.jsdelivr.net/npm/select2@4.2/dist/js/i18n/ko.js',
+	],
+	tomselect: ['https://cdn.jsdelivr.net/npm/tom-select@2.7/dist/css/tom-select.default.min.css', 'https://cdn.jsdelivr.net/npm/tom-select@2.7/dist/js/tom-select.complete.min.js'],
+	choices: ['https://cdn.jsdelivr.net/npm/choices.js@11/public/assets/styles/choices.min.css', 'https://cdn.jsdelivr.net/npm/choices.js@11/public/assets/scripts/choices.min.js'],
 };
 
 // 결과 창 기본 스타일 — 블로그 테마와 상관없이 흰 배경, 블로그와 같은 Pretendard 글꼴

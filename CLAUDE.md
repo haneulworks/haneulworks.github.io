@@ -87,7 +87,7 @@
 - **미리보기**: 실행해 볼 수 있는 html·css·js 코드 블록에는 언어 뒤에 `demo`를 붙인다. `demo`가 붙은 코드는 모두 합쳐져서 **글 맨 끝 "## 직접 해보기"에 결과 창 하나**로 나오고, 독자가 "코드 수정"으로 직접 고쳐 볼 수 있다. (구현: `src/lib/remark-demo.mjs`, `src/scripts/demo.ts`)
   - ```` ```css demo ```` — 본문에도 보이고 미리보기에도 들어가는 코드
   - ```` ```html demo hidden ```` — 미리보기에만 쓰는 예시용 마크업·스타일 (본문에는 안 보임)
-  - ```` ```js demo lib=jquery ```` — jQuery 불러오기 (`lib=swiper`, `lib=gsap`, `lib=scrolltrigger`도 된다. 여러 개는 쉼표로) / `height=360` — 결과 창 높이 고정 (스크롤이 필요한 예제)
+  - ```` ```js demo lib=jquery ```` — jQuery 불러오기 (`lib=swiper`, `lib=gsap`, `lib=scrolltrigger`, `lib=select2`(jQuery 포함), `lib=tomselect`, `lib=choices`도 된다. 여러 개는 쉼표로. 목록은 `src/scripts/demo.ts`의 `LIBS`) / `height=360` — 결과 창 높이 고정 (스크롤이 필요한 예제)
   - 서로 겹치는 코드(원래 버전과 보완 버전의 같은 선택자 등)는 한쪽만 `demo`로 표시한다. 보통 최종 버전을 쓴다.
   - 미리보기 뒤에 다른 내용을 둘 때는 원하는 자리에 `<!-- demo -->`를 쓰면 미리보기가 그 자리에 들어간다.
   - **미리보기 여러 개** (인터랙션 모음처럼): `demo=이름`을 붙이면 같은 이름끼리 따로 실행되고, 그 이름의 첫 코드 블록 자리에 결과 창이 들어간다. 그 아래 코드 블록은 HTML·CSS·JS 탭 하나로 묶인다. 이름 없는 `demo hidden`은 모든 미리보기에 공통으로 들어간다.
