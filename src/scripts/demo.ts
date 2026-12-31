@@ -43,7 +43,13 @@ addEventListener('unhandledrejection',function(e){send({error:String(e.reason)})
 var h=function(){send({height:Math.ceil(document.documentElement.getBoundingClientRect().height)})};
 addEventListener('load',h);
 if(window.ResizeObserver)new ResizeObserver(h).observe(document.documentElement);
+document.addEventListener('click',function(e){
+var a=e.target.closest&&e.target.closest('a[href^="#"]');
+if(!a||e.defaultPrevented||a.getAttribute('href').length<2)return;
+e.preventDefault();location.hash=a.getAttribute('href');
+});
 })();`;
+// ↑ 마지막 click: srcdoc 문서는 주소 기준이 블로그 글이라 #링크를 누르면 창 안에 글 전체가 열린다 → 창 안에서만 이동
 
 // 코드 안의 </script>, </style> 가 문서를 끊지 않게
 const safe = (code: string, tag: 'script' | 'style') => code.replace(new RegExp(`</${tag}`, 'gi'), `<\\/${tag}`);
