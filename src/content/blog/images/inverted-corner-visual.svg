@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <defs>
+    <linearGradient id="vg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8fb4ee"/>
+      <stop offset="0.55" stop-color="#a99be8"/>
+      <stop offset="1" stop-color="#e8b4cf"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="440" rx="16" fill="#fff"/>
+  <!-- 메인 비주얼: 왼쪽 아래에 박스가 파고든 모양 -->
+  <path fill="url(#vg)" d="M144 40 H696 A24 24 0 0 1 720 64 V336 A24 24 0 0 1 696 360 H384 A24 24 0 0 1 360 336 V264 A24 24 0 0 0 336 240 H144 A24 24 0 0 1 120 216 V64 A24 24 0 0 1 144 40 Z"/>
+  <!-- 박스 안 내용 -->
+  <text x="124" y="282" font-size="15" font-weight="700" letter-spacing="2" fill="#1557b0">2027 S/S</text>
+  <text x="122" y="316" font-size="24" font-weight="700" fill="#1f2328">가볍게 걸치는</text>
+  <text x="122" y="348" font-size="24" font-weight="700" fill="#1f2328">린넨 컬렉션</text>
+  <!-- 조각이 들어가는 두 곳 -->
+  <g fill="none" stroke="#d93025" stroke-width="3" stroke-dasharray="6 5">
+    <circle cx="120" cy="240" r="22"/>
+    <circle cx="360" cy="360" r="22"/>
+  </g>
+  <g fill="#c5221f" font-size="18" font-weight="700" font-family="Consolas, 'D2Coding', monospace">
+    <text x="90" y="246" text-anchor="end">::before</text>
+    <text x="360" y="410" text-anchor="middle">::after</text>
+  </g>
+</svg>
