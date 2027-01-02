@@ -7,7 +7,7 @@ tags: ['CSS', '햄버거 버튼', 'transform', '애니메이션']
 draft: false
 ---
 
-버튼을 눌러 보고 마음에 드는 걸 HTML·CSS·JS 그대로 복사해 쓰면 된다. 모두 `aria-expanded` 값에 따라 모양이 바뀌고, 줄 두께와 간격은 `--bar`, `--gap` 변수로 바꾼다. 실제 메뉴와 연결할 때는 버튼에 `aria-controls="메뉴 id"`를 더한다. 메뉴를 여닫는 방법과 X가 어긋나지 않게 맞추는 원리는 [햄버거 버튼 구현](/blog/hamburger-button/)에 정리했다.
+버튼을 눌러 보고 마음에 드는 걸 HTML·CSS·JS 그대로 복사해 쓰면 된다. 모두 `aria-expanded` 값에 따라 모양이 바뀌고, 줄 두께와 간격은 `--bar`, `--gap` 변수로 바꾼다. 실제 메뉴와 연결할 때는 버튼에 `aria-controls="메뉴 id"`를 더한다. 메뉴를 여닫는 방법과 X가 어긋나지 않게 맞추는 원리는 [햄버거 버튼 구현](/blog/hamburger-button/)에 정리했다. 버튼으로 여는 메뉴 판은 [메뉴 인터랙션 모음](/blog/menu-interactions/)에 있다.
 
 ## X자
 
